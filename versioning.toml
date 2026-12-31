@@ -1,0 +1,40 @@
+# Which prefix and which address each schema file has. Used by the scripts in the folder scripts/.
+#
+# {version} stands for the release tag, e.g. v0.4.6. In a release, everything up to it is what the prefix stands for,
+# and the rest is how the file is imported:
+#
+#     prefixes:
+#       dp-chem: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/v0.4.6/
+#     imports:
+#       - dp-chem:schema/chem_dcat_ap
+#
+# This test repository has only one website, so all of its prefixes stand for the same address. The real files have one
+# address each at w3id.org.
+
+schema_dir = "src/chem_dcat_ap/schema"
+pages = "https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze"
+
+# The schema files of this repository. A new file must be added here, and its address must work, before a release.
+[files.chem_dcat_ap]
+prefix = "dp-chem"
+address = "https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/{version}/schema/chem_dcat_ap"
+
+[files.chemical_entities_ap]
+prefix = "dp-chem-entity"
+address = "https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/{version}/schema/chemical_entities_ap"
+
+[files.chemical_reaction_ap]
+prefix = "dp-chem-react"
+address = "https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/{version}/schema/chemical_reaction_ap"
+
+[files.material_entities_ap]
+prefix = "dp-mat"
+address = "https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/{version}/schema/material_entities_ap"
+
+# The profiles that this one builds on
+[upstream.dcat-ap-plus]
+pages = "https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze"
+
+[upstream.dcat-ap-plus.files.dcat_ap_plus]
+prefix = "dp"
+address = "https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/{version}/schema/dcat_ap_plus"

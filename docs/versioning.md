@@ -24,10 +24,10 @@ Versions are tagged in git (e.g. `v1.2.3`) and published as [GitHub releases](ht
 
 ChemDCAT-AP imports DCAT-AP+, which in turn tracks [DCAT-AP](https://github.com/SEMICeu/DCAT-AP/releases). Changes in either upstream schema propagate to ChemDCAT-AP, but not automatically.
 
-ChemDCAT-AP will soon **pin its import to a specific DCAT-AP+ version** rather than always importing the latest release (see [this PR](https://github.com/nfdi-de/chem-dcat-ap/pull/123)). This ensures that a tested, production-stable combination of schemas is used. The pinned version is visible in the `imports` section of `chem_dcat_ap.yaml`. When a new DCAT-AP+ release is available, the ChemDCAT-AP maintainers evaluate its impact, update the pinned version, and run the full test suite before merging.
+ChemDCAT-AP imports **a specific DCAT-AP+ version** rather than the latest release. This ensures that a tested, production-stable combination of schemas is used. The version is part of the prefix `dp` in the schema files. When a new DCAT-AP+ release is available, a pull request that changes this version is opened automatically. The ChemDCAT-AP maintainers evaluate its impact and merge it once the full test suite passes.
 
 The version impact on ChemDCAT-AP depends on the nature of the change, whether upstream or internal:
- 
+
 | Change | Version impact |
 |---|---|
 | DCAT-AP+ adds new optional slots or classes | ADDITION (new capabilities available, no breaking changes) |
@@ -36,6 +36,70 @@ The version impact on ChemDCAT-AP depends on the nature of the change, whether u
 | ChemDCAT-AP adds new classes, slots, or mixins | ADDITION |
 | ChemDCAT-AP narrows a range, adds a required constraint, or changes a `class_uri`/`slot_uri` | REVISION (if backward-compatible) or MODEL (if breaking) |
 | ChemDCAT-AP removes or renames a class or slot | MODEL |
+
+## Versions in prefixes
+
+Each published schema file has a prefix of its own, and each of these prefixes contains the version:
+
+```yaml
+prefixes:
+  dp: https://w3id.org/nfdi-de/dcat-ap-plus/v1.1.0/
+  dp-chem: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v1.2.3/
+  dp-chem-entity: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v1.2.3/
+  dp-chem-react: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/v1.2.3/
+  dp-mat: https://w3id.org/nfdi-de/dcat-ap-plus/materials/v1.2.3/
+```
+
+The definition of a class, or the cardinality of its slots, can change from one version to the next. Because of the version, such a prefix always stands for the same definitions, both in an import and in the address of a class.
+
+- **Addresses that change:** classes and slots without a term from another vocabulary have a new address in each version, for example `https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v1.2.3/PolymerMixin`. The same applies to the SHACL shapes.
+- **Addresses that stay:** most classes and slots use terms from other vocabularies, for example `CHEBI:33250` for `Atom`. These do not depend on the version.
+
+The overview of [all published versions](../../compatibility.html) shows which DCAT-AP+ version they contain. Versions marked as *not fixed* were published before this was introduced. They import the latest DCAT-AP+ version, or files that have to be copied.
+
+## Importing ChemDCAT-AP in another schema
+
+1. Copy the complete `prefixes:` section of the schema file that you import, for example from `https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v1.2.3/schema/chem_dcat_ap.yaml`, and add your own prefix.
+2. Import by these prefixes. You do not need a copy of any file:
+
+```yaml
+imports:
+  - linkml:types
+  - dp-chem:schema/chem_dcat_ap
+```
+
+If you need only a part of ChemDCAT-AP, import one of its other files instead. Each of them contains all that are listed below it:
+
+| Import | Adds |
+|---|---|
+| `dp-chem:schema/chem_dcat_ap` | datasets and activities in chemistry |
+| `dp-chem-react:schema/chemical_reaction_ap` | chemical reactions |
+| `dp-chem-entity:schema/chemical_entities_ap` | chemical entities, such as substances and atoms |
+| `dp-mat:schema/material_entities_ap` | materials and samples |
+| `dp:schema/dcat_ap_plus` | DCAT-AP+ |
+
+What to pay attention to:
+
+- **Change all versions together.** ChemDCAT-AP contains the DCAT-AP+ version that it was tested with. To switch to another version, copy its prefixes again. Different versions do not fit together, and LinkML refuses them with a message such as `Prefix: dp mismatch between ...`.
+- **Run `gen-yaml` or `gen-project` first.** They report such a mismatch. `gen-shacl` and `gen-pydantic` do not, and silently use the version that your own file declares.
+- **Copy all prefixes, not only the five above.** LinkML does not reliably take them over from imported files. If one is missing, the result contains `dcat:Dataset` instead of the complete address, and `gen-shacl` may not finish ([linkml#3933](https://github.com/linkml/linkml/issues/3933)).
+- **Do not use `latest` in a prefix.** The file behind it has a version in its own prefix, so the two do not fit together.
+
+## Publishing a version
+
+For maintainers: a version is published by pushing its tag. The workflow `deploy-docs` then
+
+1. tests the schema files as they are in the repository, where they import each other as local files,
+2. writes the version into all prefixes, generates the documentation and all other formats from that, and checks that LinkML sees the same model in the published files as in the local ones,
+3. puts the version online, but hides it in the version menu,
+4. uses the version by its addresses, as another schema would do it,
+5. shows it in the version menu, and lets `latest` point to it if it is the newest one.
+
+If step 4 fails, the version stays hidden, `latest` does not change, and an issue explains what to do. Create the GitHub release, which also publishes the Python package, only after the workflow has finished.
+
+To see the result before, run for example `just prepare-website v1.2.3`. It writes to `docs/` and `tmp/`, to files that Git ignores.
+
+In the repository itself, only `dp` contains a version. The prefixes of ChemDCAT-AP get theirs when a version is published. To import another DCAT-AP+ version without waiting for the automatic pull request, run for example `just pin dcat-ap-plus v1.2.3`. This also adds prefixes that are missing.
 
 ## Dynamic versioning in development
 

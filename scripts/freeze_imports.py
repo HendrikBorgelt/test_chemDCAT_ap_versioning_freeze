@@ -1,574 +1,621 @@
 #!/usr/bin/env python3
-"""Freeze LinkML schema imports and identifiers to specific resolved versions.
+"""Put versions into the prefixes and imports of the LinkML schemas in this repository.
 
-This script is called at two points in the release pipeline:
+In a release, the prefix of each schema file contains its version, and the files import each other by these prefixes:
 
-PHASE 2  (post-deploy-validate job, after gh-pages deploy)
----------------------------------------------------------------------------
-Full freeze — applies ALL transformations at once to the working copy:
+    prefixes:
+      dp-chem: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v0.1.0rc6/
+      dp-chem-entity: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v0.1.0rc6/
+      dp: https://w3id.org/nfdi-de/dcat-ap-plus/v0.1.0rc5/
+    imports:
+      - linkml:types
+      - dp:schema/dcat_ap_plus
+      - dp-chem-entity:schema/chemical_entities_ap
 
-  1. Pin the ``dcatapplus`` prefix value:
-       dcatapplus: {base}/          ->  dcatapplus: {base}/{version}/
-       (also handles re-freeze: dcatapplus: {base}/vOLD/ -> {base}/vNEW/)
+So a prefix always stands for one version of one file, no matter whether it is used for an import or for a class.
 
-  2. Strip any version/alias token from ``dcatapplus:`` import paths:
-       dcatapplus:latest/schema/X   ->  dcatapplus:schema/X
+On main, only the prefixes of the upstream profiles contain a version. The files of this repository import each other
+as local files, so that they can be changed and tested together:
 
-  3. Pin the ``chemdcatap`` prefix value:
-       chemdcatap: {base}/          ->  chemdcatap: {base}/{version}/
+    prefixes:
+      dp-chem: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
+      dp: https://w3id.org/nfdi-de/dcat-ap-plus/v0.1.0rc5/
+    imports:
+      - linkml:types
+      - dp:schema/dcat_ap_plus
+      - chemical_entities_ap
 
-  4. Convert bare local sub-module imports to ``chemdcatap:schema/`` form:
-       - chemical_entities_ap       ->  - chemdcatap:schema/chemical_entities_ap
-     (enabled via --convert-bare-imports; only safe after Phase 1 deploy
-      because the versioned CURIE URLs must already exist on gh-pages)
+A file that imports another one by its prefix also has to declare all prefixes of that file, and of the files it leads
+to. Without them, some LinkML generators cannot load it, and others silently write dcat:Dataset instead of the complete
+address (https://github.com/linkml/linkml/issues/3933). `pin` and `release` add them.
 
-  5. Remap and version all ``id:`` fields:
-       id: {old_id_base}/path/      ->  id: {new_id_base}/path/{version}/
+The prefixes and addresses of the schema files are listed in versioning.toml.
 
-  6. Remap and version own-namespace prefix declarations:
-       my_ns: {old_id_base}/path/   ->  my_ns: {new_id_base}/path/{version}/
-
-The modifications are made to the *working copy only* -- they are NOT
-committed back to git. Source files stay in their development form on main
-(bare imports, unversioned prefixes). Released GitHub Pages snapshots carry
-fully versioned, reproducible imports.
-
-HANDLE-UPSTREAM-RELEASE workflow
----------------------------------------------------------------------------
-Only steps 1-2 are invoked (with --dcatapplus-base + --dcatapplus-version,
-no --convert-bare-imports, no --schema-id-*) to pin dcatapplus on main.
-
-Usage examples
---------------
-Full post-deploy freeze (Phase 2):
-
-    uv run python scripts/freeze_imports.py \\
-        --schema-dir src/chem_dcat_ap/schema \\
-        --dcatapplus-base https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze \\
-        --versions-url https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/versions.json \\
-        --chemdcatap-base https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/chemistry \\
-        --chemdcatap-version v0.5.0 \\
-        --convert-bare-imports \\
-        --schema-id-old-base https://w3id.org/nfdi-de/dcat-ap-plus \\
-        --schema-id-new-base https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze
-
-Upstream-release pin only (handle-upstream-release workflow):
-
-    uv run python scripts/freeze_imports.py \\
-        --schema-dir src/chem_dcat_ap/schema \\
-        --dcatapplus-base https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze \\
-        --dcatapplus-version v0.5.0
-
-Exit codes
-----------
-0  Success.
-1  Error -- details on stderr.
+Usage:
+    freeze_imports.py show                          list all imports; fails if one of them is not pinned
+    freeze_imports.py check-upstream dcat-ap-plus   is there a newer release than the pinned one?
+    freeze_imports.py pin dcat-ap-plus v0.1.0rc6    change the pinned version in the schema files
+    freeze_imports.py release v0.1.0rc6 --out DIR   write the release form of the schema files to DIR
+    freeze_imports.py repair v0.1.0rc4 dcat-ap-plus=v0.1.0rc5 --dir DIR
+                                                    fix the imports of files that were published without versions
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import re
 import sys
+import tomllib
 import urllib.request
+from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
+from typing import TypeVar
+
+import yaml
+from packaging.version import Version
+
+T = TypeVar("T")
+
+OWN = "own"
+# Versions that deliver something else after the next release
+FLOATING = {"latest", "dev"}
+# What LinkML asks for when it follows an import. The redirects of w3id.org depend on it.
+LINKML_ACCEPT = "text/yaml, application/yaml;q=0.9"
 
 
-# ---------------------------------------------------------------------------
-# Core helpers
-# ---------------------------------------------------------------------------
-
-def resolve_alias(versions_url: str, alias: str = "latest") -> str:
-    """Return the version string that currently carries *alias* in mike's versions.json."""
-    try:
-        with urllib.request.urlopen(versions_url, timeout=15) as resp:
-            versions = json.load(resp)
-    except Exception as exc:
-        raise RuntimeError(f"Could not fetch {versions_url}: {exc}") from exc
-
-    for entry in versions:
-        if alias in entry.get("aliases", []):
-            return entry["version"]
-
-    available = [e.get("version") for e in versions]
-    raise ValueError(
-        f"Alias '{alias}' not found in {versions_url}. "
-        f"Available versions: {available}"
-    )
+class VersioningError(Exception):
+    """Something a maintainer has to fix. The message says what."""
 
 
-def freeze_dcatapplus_prefix(text: str, base: str, version: str) -> str:
-    """Pin the dcatapplus prefix value: base/ -> base/version/
+@dataclass(frozen=True)
+class SchemaFile:
+    """A schema file, as listed in versioning.toml."""
 
-    Replaces lines like:
-      dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/
-    with:
-      dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/v0.3.0/
+    name: str
+    # OWN or the name of the upstream profile
+    source: str
+    prefix: str
+    # With {version} in it, and without ".yaml" as LinkML expects it
+    address: str
 
-    Also handles re-freeze when the prefix is already pinned to a previous
-    version, e.g.:
-      dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/v0.3.0/
-    ->
-      dcatapplus: https://w3id.org/nfdi-de/dcat-ap-plus/v0.4.0/
-    """
-    new = f"dcatapplus: {base}/{version}/\n"
-    # First try exact match on the base form (most common during first freeze)
-    old_base = f"dcatapplus: {base}/\n"
-    if old_base in text:
-        return text.replace(old_base, new)
-    # Fall back: replace any already-versioned form  dcatapplus: {base}/{token}/
-    return re.sub(
-        r"dcatapplus: " + re.escape(base) + r"/[^/\s]+/\n",
-        new,
-        text,
-    )
+    @property
+    def curie(self) -> str:
+        """How other files import it, e.g. dp-chem:schema/chem_dcat_ap"""
+        return f"{self.prefix}:{self.address.partition('{version}/')[2]}"
+
+    def namespace(self, version: str) -> str:
+        """What its prefix stands for in a version."""
+        return f"{self.address.partition('{version}/')[0]}{version}/"
+
+    def url(self, version: str) -> str:
+        """The complete address of a version."""
+        return self.address.replace("{version}", version)
 
 
-def strip_dcatapplus_import_path_token(text: str) -> str:
-    """Remove any version/alias token from dcatapplus import paths.
+@dataclass(frozen=True)
+class Profile:
+    """A repository with schema files."""
 
-    Handles patterns like:
-      - dcatapplus:latest/schema/foo   -> dcatapplus:schema/foo
-      - dcatapplus:v0.3.0/schema/foo  -> dcatapplus:schema/foo
+    # Its website, where mike publishes the versions
+    pages: str
+    files: dict[str, SchemaFile]
 
-    Only matches when there is a token (non-colon, non-slash chars) between
-    'dcatapplus:' and '/schema/' -- does not touch lines already in the
-    'dcatapplus:schema/' form.
-    """
-    return re.sub(r"dcatapplus:[^:/\s]+/schema/", "dcatapplus:schema/", text)
-
-
-def freeze_chemdcatap_prefix(text: str, base: str, version: str) -> str:
-    """Pin the chemdcatap prefix value: base/ -> base/version/
-
-    Replaces lines like:
-      chemdcatap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    with:
-      chemdcatap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v0.2.0/
-
-    Also handles re-freeze from a previously versioned value.
-    """
-    new = f"chemdcatap: {base}/{version}/\n"
-    old_base = f"chemdcatap: {base}/\n"
-    if old_base in text:
-        return text.replace(old_base, new)
-    # Fallback: replace already-versioned form
-    return re.sub(
-        r"chemdcatap: " + re.escape(base) + r"/[^/\s]+/\n",
-        new,
-        text,
-    )
+    @classmethod
+    def read(cls, source: str, data: dict) -> Profile:
+        files = {
+            name: SchemaFile(name, source, **entry)
+            for name, entry in data["files"].items()
+        }
+        return cls(data["pages"].rstrip("/"), files)
 
 
-def convert_bare_imports(text: str) -> str:
-    """Convert bare local sub-module imports to prefixed CURIE form.
+@dataclass(frozen=True)
+class Import:
+    """One entry of an `imports:` list."""
 
-    For each bare import name, checks whether a matching named prefix is
-    declared in the schema. If so, uses that prefix as the CURIE namespace:
-      - chemical_entities_ap  ->  - chemical_entities_ap:schema/chemical_entities_ap
+    # As written in the schema file
+    text: str
+    # None for linkml:*, which is part of LinkML itself
+    file: SchemaFile | None = None
+    # Version in the address, None if there is none
+    version: str | None = None
 
-    If no matching prefix is declared, falls back to the chemdcatap: prefix:
-      - chemical_entities_ap  ->  - chemdcatap:schema/chemical_entities_ap
+    @property
+    def is_own(self) -> bool:
+        return self.file is not None and self.file.source == OWN
 
-    This handles two deployment scenarios:
+    @property
+    def is_upstream(self) -> bool:
+        return self.file is not None and self.file.source != OWN
 
-    - Production (w3id.org): each sub-schema has its own prefix pointing to
-      a distinct w3id path (chemistry/entity/, chemistry/reaction/, etc.).
-      Using that prefix ensures the CURIE resolves to the correct w3id URL.
-      The sub-module prefix declarations must exist in the source schema:
-        chemical_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
+    @property
+    def is_local(self) -> bool:
+        return self.is_own and ":" not in self.text
 
-    - Test repo: all sub-schemas are deployed under a single chemdcatap: path,
-      so no individual prefix is declared and the chemdcatap: fallback is used.
-
-    Only items inside the top-level ``imports:`` block are converted.
-    Class-level slot lists, mixin lists, etc. are left untouched.
-    Already-prefixed imports (containing ':') are never touched.
-
-    NOTE: only safe to run AFTER the schemas have been deployed to gh-pages,
-    because the resolved CURIE URLs must already exist at the versioned path.
-    Enable via --convert-bare-imports.
-    """
-    # Collect all declared prefix names so we can pick the right CURIE namespace
-    # for each bare import (two-space-indented prefix declarations).
-    declared_prefixes = set(re.findall(r'^  ([A-Za-z][A-Za-z0-9_-]*):', text, re.MULTILINE))
-
-    lines = text.splitlines(keepends=True)
-    result = []
-    in_imports_block = False
-    for line in lines:
-        stripped = line.rstrip()
-
-        # Detect the start of the top-level imports: block.
-        if re.match(r'^imports:\s*$', stripped):
-            in_imports_block = True
-            result.append(line)
-            continue
-
-        # Any new top-level key (no leading whitespace, not a comment, not a
-        # bare list item) signals the end of the imports block.
-        if stripped and stripped[0] not in (' ', '\t', '#') and not stripped.startswith('-'):
-            in_imports_block = False
-
-        if in_imports_block:
-            m = re.match(r'^(\s+- )([A-Za-z][A-Za-z0-9_-]+)\s*$', line)
-            if m and ':' not in m.group(2) and '/' not in m.group(2):
-                name = m.group(2)
-                prefix = name if name in declared_prefixes else "chemdcatap"
-                result.append(f"{m.group(1)}{prefix}:schema/{name}\n")
-                continue
-
-        result.append(line)
-    return "".join(result)
+    @property
+    def is_pinned(self) -> bool:
+        return self.version is not None and self.version not in FLOATING
 
 
-def freeze_schema_id(text: str, old_base: str, new_base: str, version: str) -> str:
-    """Remap and version the ``id:`` field of a schema.
+class Config:
+    """The content of versioning.toml."""
 
-    Replaces any line of the form:
-      id: {old_base}{suffix}/
+    def __init__(self, path: Path | None = None):
+        path = path or Path(__file__).resolve().parent.parent / "versioning.toml"
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        self.schema_dir: Path = path.parent / data["schema_dir"]
+        own = Profile.read(OWN, data)
+        self.pages, self.files = own.pages, own.files
+        # Files that are published as they are
+        self.unversioned: list[str] = data.get("unversioned", [])
+        self.upstream: dict[str, Profile] = {
+            name: Profile.read(name, profile)
+            for name, profile in data.get("upstream", {}).items()
+        }
 
-    with:
-      id: {new_base}{suffix}/{version}/
+    def get_upstream(self, name: str) -> Profile:
+        if name not in self.upstream:
+            raise VersioningError(f"There is no [upstream.{name}] in versioning.toml")
+        return self.upstream[name]
 
-    For example, with old_base=https://w3id.org/nfdi-de/dcat-ap-plus,
-    new_base=https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze,
-    version=v0.5.0:
-
-      id: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-      -> id: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/chemistry/v0.5.0/
-
-      id: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-      -> id: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/chemistry/entity/v0.5.0/
-
-    When old_base == new_base (production w3id.org case) the function simply
-    inserts the version token without changing the base URL.
-    """
-    def _replace(m: re.Match) -> str:
-        suffix = m.group(1).rstrip("/")   # e.g. "/chemistry" or "/chemistry/entity"
-        return f"id: {new_base}{suffix}/{version}/"
-
-    return re.sub(
-        r"^id: " + re.escape(old_base) + r"(/[^\n]*/)$",
-        _replace,
-        text,
-        flags=re.MULTILINE,
-    )
-
-
-def freeze_own_namespace_prefixes(
-    text: str, old_base: str, new_base: str, version: str
-) -> str:
-    """Remap and version sub-schema own-namespace prefix declarations.
-
-    Matches any indented prefix line (two leading spaces) whose value
-    starts with ``old_base`` and ends with ``/``, EXCEPT the reserved
-    names ``chemdcatap`` and ``dcatapplus`` (handled separately).
-
-    For example:
-      chemical_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-      -> chemical_entities_ap: https://HendrikBorgelt.../chemistry/entity/v0.5.0/
-
-      material_entities_ap: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-      -> material_entities_ap: https://HendrikBorgelt.../materials/v0.5.0/
-    """
-    def _replace(m: re.Match) -> str:
-        prefix_name = m.group(1)
-        suffix = m.group(2).rstrip("/")   # e.g. "/chemistry/entity"
-        return f"  {prefix_name}: {new_base}{suffix}/{version}/"
-
-    # Exclude chemdcatap and dcatapplus — they are frozen by their own functions
-    return re.sub(
-        r"^  (?!chemdcatap|dcatapplus)([A-Za-z][A-Za-z0-9_-]*): "
-        + re.escape(old_base)
-        + r"(/[^\n]*/)$",
-        _replace,
-        text,
-        flags=re.MULTILINE,
-    )
-
-
-def process_file(
-    yaml_file: Path,
-    dcatapplus_base: str | None,
-    dcatapplus_version: str | None,
-    chemdcatap_base: str | None,
-    chemdcatap_version: str | None,
-    convert_bare: bool,
-    schema_id_old_base: str | None,
-    schema_id_new_base: str | None,
-    sub_module_base: str | None = None,
-) -> bool:
-    """Apply all requested freezes to one file. Returns True if the file changed."""
-    text = yaml_file.read_text(encoding="utf-8")
-    original = text
-
-    # 1. Pin dcatapplus prefix + strip import path token
-    if dcatapplus_base and dcatapplus_version:
-        text = freeze_dcatapplus_prefix(text, dcatapplus_base, dcatapplus_version)
-        text = strip_dcatapplus_import_path_token(text)
-
-    # 2. Pin chemdcatap prefix
-    if chemdcatap_base and chemdcatap_version:
-        text = freeze_chemdcatap_prefix(text, chemdcatap_base, chemdcatap_version)
-
-    # 3. Convert bare local imports to prefixed CURIE form.
-    #    Uses each module's own declared prefix when available; falls back to
-    #    chemdcatap: for modules without an individual prefix declaration.
-    #    Only safe after Phase 1 deploy (versioned URLs must already exist).
-    if convert_bare and chemdcatap_base and chemdcatap_version:
-        text = convert_bare_imports(text)
-
-    # 4. Remap + version id: field
-    if schema_id_old_base and schema_id_new_base and chemdcatap_version:
-        text = freeze_schema_id(
-            text, schema_id_old_base, schema_id_new_base, chemdcatap_version
-        )
-
-    # 5. Version own-namespace prefix declarations.
-    #    Two independent code paths:
-    #    a) --sub-module-base: versions prefixes matching the given base WITHOUT
-    #       touching id: fields. Use in production where sub-schemas have distinct
-    #       w3id paths (chemistry/entity/, chemistry/reaction/, materials/, etc.).
-    #    b) --schema-id-*: also remaps the base URL in id: fields. Use in the test
-    #       repo where id: fields must be redirected to the test GitHub Pages URL.
-    if sub_module_base and chemdcatap_version:
-        text = freeze_own_namespace_prefixes(
-            text, sub_module_base, sub_module_base, chemdcatap_version
-        )
-    elif schema_id_old_base and schema_id_new_base and chemdcatap_version:
-        text = freeze_own_namespace_prefixes(
-            text, schema_id_old_base, schema_id_new_base, chemdcatap_version
-        )
-
-    if text != original:
-        yaml_file.write_text(text, encoding="utf-8")
-        return True
-    return False
-
-
-# ---------------------------------------------------------------------------
-# CLI
-# ---------------------------------------------------------------------------
-
-def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    p.add_argument(
-        "--schema-dir",
-        required=True,
-        help="Directory containing the schema YAML files to update.",
-    )
-    # --- dcatapplus ---
-    p.add_argument(
-        "--dcatapplus-base",
-        default=None,
-        help=(
-            "Base URL for the dcatapplus prefix, no trailing slash. "
-            "e.g. https://w3id.org/nfdi-de/dcat-ap-plus"
-        ),
-    )
-    p.add_argument(
-        "--dcatapplus-version",
-        default=None,
-        help=(
-            "Explicit version to pin dcatapplus to (e.g. 'v0.3.0'). "
-            "If omitted and --versions-url is given, the 'latest' alias is resolved."
-        ),
-    )
-    p.add_argument(
-        "--versions-url",
-        default=None,
-        help=(
-            "URL to the mike versions.json of the upstream dcat-ap-plus repo. "
-            "Used to auto-resolve the 'latest' alias when --dcatapplus-version "
-            "is not given."
-        ),
-    )
-    # --- chemdcatap ---
-    p.add_argument(
-        "--chemdcatap-base",
-        default=None,
-        help=(
-            "Base URL for the chemdcatap prefix, no trailing slash. "
-            "e.g. https://w3id.org/nfdi-de/dcat-ap-plus/chemistry"
-        ),
-    )
-    p.add_argument(
-        "--chemdcatap-version",
-        default=None,
-        help="Version to pin chemdcatap to (e.g. the current release tag 'v0.2.0').",
-    )
-    # --- bare import conversion ---
-    p.add_argument(
-        "--convert-bare-imports",
-        action="store_true",
-        default=False,
-        help=(
-            "Convert bare local sub-module imports to chemdcatap:schema/ CURIE form. "
-            "Only safe to run AFTER the schemas have been deployed to gh-pages "
-            "(Phase 2 / post-deploy-validate job), because the CURIE URLs must "
-            "already exist at the versioned path."
-        ),
-    )
-    # --- sub-module prefix versioning ---
-    p.add_argument(
-        "--sub-module-base",
-        default=None,
-        help=(
-            "Base URL for versioning sub-module prefix declarations, no trailing slash. "
-            "e.g. https://w3id.org/nfdi-de/dcat-ap-plus  "
-            "Versions any indented prefix whose value starts with this base: "
-            "  name: {base}/path/  ->  name: {base}/path/{version}/  "
-            "using --chemdcatap-version as the version token. "
-            "Use in production repos where sub-schemas have individual w3id paths "
-            "(chemistry/entity/, chemistry/reaction/, materials/, etc.). "
-            "Requires --chemdcatap-version. Does NOT affect id: fields "
-            "(contrast with --schema-id-old-base which also remaps id: fields)."
-        ),
-    )
-    # --- id: and own-namespace remapping ---
-    p.add_argument(
-        "--schema-id-old-base",
-        default=None,
-        help=(
-            "Base URL currently used in schema id: fields and own-namespace prefixes. "
-            "e.g. https://w3id.org/nfdi-de/dcat-ap-plus  "
-            "Will be replaced with --schema-id-new-base and the version injected."
-        ),
-    )
-    p.add_argument(
-        "--schema-id-new-base",
-        default=None,
-        help=(
-            "Replacement base URL for schema id: fields and own-namespace prefixes. "
-            "e.g. https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze  "
-            "For production use, set this to the same value as --schema-id-old-base "
-            "(w3id.org) so only the version is injected."
-        ),
-    )
-    return p
-
-
-def main() -> int:
-    args = build_parser().parse_args()
-
-    schema_dir = Path(args.schema_dir)
-    if not schema_dir.is_dir():
-        print(f"ERROR: not a directory: {schema_dir}", file=sys.stderr)
-        return 1
-
-    # ------------------------------------------------------------------
-    # Validate argument combinations
-    # ------------------------------------------------------------------
-    if args.schema_id_old_base and not args.schema_id_new_base:
-        print(
-            "ERROR: --schema-id-old-base requires --schema-id-new-base.",
-            file=sys.stderr,
-        )
-        return 1
-    if args.schema_id_new_base and not args.schema_id_old_base:
-        print(
-            "ERROR: --schema-id-new-base requires --schema-id-old-base.",
-            file=sys.stderr,
-        )
-        return 1
-    if args.schema_id_old_base and not args.chemdcatap_version:
-        print(
-            "ERROR: --schema-id-old-base requires --chemdcatap-version "
-            "(used as the version token for id: and namespace prefix freeze).",
-            file=sys.stderr,
-        )
-        return 1
-    if args.convert_bare_imports and not (args.chemdcatap_base and args.chemdcatap_version):
-        print(
-            "ERROR: --convert-bare-imports requires --chemdcatap-base and "
-            "--chemdcatap-version (needed to version the chemdcatap: fallback prefix).",
-            file=sys.stderr,
-        )
-        return 1
-    if args.sub_module_base and not args.chemdcatap_version:
-        print(
-            "ERROR: --sub-module-base requires --chemdcatap-version "
-            "(used as the version token for sub-module prefix versioning).",
-            file=sys.stderr,
-        )
-        return 1
-
-    # ------------------------------------------------------------------
-    # Resolve dcatapplus version
-    # ------------------------------------------------------------------
-    dcatapplus_version: str | None = None
-    if args.dcatapplus_base:
-        if args.dcatapplus_version:
-            dcatapplus_version = args.dcatapplus_version
-        elif args.versions_url:
-            print(f"Resolving 'latest' alias from: {args.versions_url}")
-            try:
-                dcatapplus_version = resolve_alias(args.versions_url, "latest")
-            except Exception as exc:
-                print(f"ERROR: {exc}", file=sys.stderr)
-                return 1
-            print(f"  -> resolved to: {dcatapplus_version}")
-        else:
-            print(
-                "ERROR: --dcatapplus-base given but neither --dcatapplus-version "
-                "nor --versions-url was provided.",
-                file=sys.stderr,
+    def schema_files(self) -> dict[str, Path]:
+        """All schema files of this repository that have a version, by name."""
+        found = {path.stem for path in self.schema_dir.glob("*.yaml")}
+        listed = {*self.files, *self.unversioned}
+        if found != listed:
+            raise VersioningError(
+                f"The files in {self.schema_dir} and in versioning.toml differ: {', '.join(sorted(found ^ listed))}"
             )
-            return 1
+        return {name: self.schema_dir / f"{name}.yaml" for name in self.files}
 
-    chemdcatap_version: str | None = args.chemdcatap_version
+    def read_import(self, text: str, prefixes: dict[str, str]) -> Import:
+        """Find out what an entry of an `imports:` list refers to, whether it is a file name, a CURIE or a URL."""
+        if text.startswith("linkml:"):
+            return Import(text)
+        prefix, _, rest = text.partition(":")
+        url = prefixes[prefix] + rest if prefix in prefixes else text
+        name = re.split(r"[/:]", text)[-1]
+        for files in (self.files, *(p.files for p in self.upstream.values())):
+            if name in files:
+                pattern = re.escape(files[name].address)
+                pattern = pattern.replace(re.escape("{version}"), "([^/]+)")
+                match = re.fullmatch(pattern, url, re.IGNORECASE)
+                return Import(text, files[name], match[1] if match else None)
+        raise VersioningError(f"The import '{text}' is not listed in versioning.toml")
 
-    # Require at least one operation
-    has_work = (
-        bool(dcatapplus_version)
-        or bool(chemdcatap_version)
-        or args.convert_bare_imports
-        or bool(args.schema_id_old_base)
-        or bool(args.sub_module_base)
-    )
-    if not has_work:
-        print(
-            "ERROR: nothing to do -- provide at least one of: "
-            "--dcatapplus-version (or --versions-url), --chemdcatap-version, "
-            "--convert-bare-imports, --schema-id-old-base.",
-            file=sys.stderr,
-        )
-        return 1
 
-    # ------------------------------------------------------------------
-    # Process all YAML files in schema_dir
-    # ------------------------------------------------------------------
-    changed_files: list[str] = []
-    for yaml_file in sorted(schema_dir.glob("*.yaml")):
-        if process_file(
-            yaml_file,
-            dcatapplus_base=args.dcatapplus_base,
-            dcatapplus_version=dcatapplus_version,
-            chemdcatap_base=args.chemdcatap_base,
-            chemdcatap_version=chemdcatap_version,
-            convert_bare=args.convert_bare_imports,
-            schema_id_old_base=args.schema_id_old_base,
-            schema_id_new_base=args.schema_id_new_base,
-            sub_module_base=args.sub_module_base,
+def fetch(url: str) -> str:
+    """Download a file the way LinkML does."""
+    request = urllib.request.Request(url, headers={"Accept": LINKML_ACCEPT})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.read().decode("utf-8")
+    except OSError as error:
+        error.add_note(f"Address: {url}")
+        raise
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Reading and changing schema files
+# ----------------------------------------------------------------------------------------------------------------------
+
+
+def read_text(path: Path) -> str:
+    return path.read_bytes().decode("utf-8").replace("\r\n", "\n")
+
+
+def read_imports(text: str, config: Config) -> list[Import]:
+    schema = yaml.safe_load(text)
+    prefixes = {name: str(url) for name, url in schema.get("prefixes", {}).items()}
+    return [config.read_import(entry, prefixes) for entry in schema.get("imports", [])]
+
+
+def edit_schema(text: str, imports: dict[str, str], prefixes: dict[str, str]) -> str:
+    """Replace entries of `imports:` and set prefixes. All other characters stay as they are, comments included.
+
+    New prefixes are added below the ones that are set, or at the end of the list if there are only new ones.
+    """
+    lines, block, end, last_set, new = text.split("\n"), "", 0, 0, dict(prefixes)
+    for number, line in enumerate(lines):
+        if match := re.match(r"(\w+):", line):  # a top-level key
+            block = match[1]
+            if block == "prefixes":
+                end = number
+        elif block == "imports" and (
+            match := re.match(r"""(\s*-\s+['"]?)([^\s'"#]+)(.*)""", line)
         ):
-            changed_files.append(yaml_file.name)
+            lines[number] = match[1] + imports.get(match[2], match[2]) + match[3]
+        elif block == "prefixes" and (
+            match := re.match(r"""(\s+([^\s:]+):\s+['"]?)([^\s'"]+)(.*)""", line)
+        ):
+            end = number
+            if match[2] in new:
+                lines[number] = match[1] + new.pop(match[2]) + match[4]
+                last_set = number
+    below = (last_set or end) + 1
+    # PyYAML adds quotes where they are needed, as for http://nmrML.org/nmrCV#NMR:
+    lines[below:below] = [
+        "  " + yaml.safe_dump({name: value}, width=1000).strip()
+        for name, value in new.items()
+    ]
+    result = "\n".join(lines)
 
-    if changed_files:
-        print(f"Modified files: {', '.join(changed_files)}")
-    else:
-        print(f"No files changed in {schema_dir}")
+    # The lines above edit text, so make sure that this changed what it should in the schema, and nothing else.
+    expected = yaml.safe_load(text)
+    expected["imports"] = [imports.get(i, i) for i in expected.get("imports", [])]
+    expected["prefixes"] = expected.get("prefixes", {}) | prefixes
+    if yaml.safe_load(result) != expected:
+        raise VersioningError(
+            f"The prefixes and imports of {expected.get('name')} could not be changed. "
+            "Write them as plain lists, with one entry per line."
+        )
+    return result
 
-    # ------------------------------------------------------------------
-    # Emit machine-parseable KEY=VALUE lines for shell callers
-    # ------------------------------------------------------------------
-    if dcatapplus_version:
-        print(f"FROZEN_VERSION={dcatapplus_version}")
-    if chemdcatap_version:
-        print(f"FROZEN_CHEMDCATAP_VERSION={chemdcatap_version}")
 
+def set_version(text: str, version: str) -> str:
+    """Write the version into the schema. Files without a `version:` get one, so that LinkML notices mixed versions."""
+    line = f'version: "{version.removeprefix("v")}"'
+    text, found = re.subn(
+        r"""(?m)^version:\s*(?:"[^"\n]*"|'[^'\n]*'|[^\s#]+)""", line, text, count=1
+    )
+    return text if found else re.sub(r"(?m)^(id:.*)$", rf"\1\n{line}", text, count=1)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Following imports
+# ----------------------------------------------------------------------------------------------------------------------
+
+
+def follow_imports(
+    schema: dict, texts: dict[str, str] | None = None
+) -> dict[str, dict]:
+    """All schemas that a schema leads to, by address.
+
+    `texts` has the content of addresses that are not online yet. What is downloaded is added to it.
+    """
+    texts = {} if texts is None else texts
+    found: dict[str, dict] = {}
+    todo = [schema]
+    while todo:
+        schema = todo.pop()
+        for entry in schema.get("imports", []):
+            prefix, _, rest = entry.partition(":")
+            if prefix == "linkml" or rest.startswith("//"):
+                address = entry
+            elif prefix in schema["prefixes"]:
+                address = schema["prefixes"][prefix] + rest
+            else:
+                raise VersioningError(
+                    f"{schema['name']} imports '{entry}', which nobody else can resolve"
+                )
+            if address in found:
+                continue
+            if address not in texts and prefix == "linkml":
+                # Imported here because it is not installed where only the published versions are checked
+                from linkml_runtime import LINKML_PATHS
+
+                texts[address] = read_text(LINKML_PATHS[rest])
+            elif address not in texts:
+                texts[address] = fetch(f"{address}.yaml")
+            found[address] = yaml.safe_load(texts[address])
+            todo.append(found[address])
+    return found
+
+
+def check_prefixes(schemas: dict[str, dict]) -> None:
+    """Make sure that each prefix stands for the same in all schemas.
+
+    LinkML checks this in only some of its generators. Others, such as gen-shacl and gen-pydantic, silently use what the
+    file declares that they start with, and so may load another version than the one that is imported.
+    """
+    seen: dict[str, tuple[str, str]] = {}
+    for name, schema in schemas.items():
+        for prefix, value in schema.get("prefixes", {}).items():
+            other_name, other = seen.setdefault(prefix, (name, value))
+            if value != other:
+                raise VersioningError(
+                    f"The prefix '{prefix}' has to be the same everywhere. It is"
+                    f"\n  {other} in {other_name}, but\n  {value} in {name}"
+                )
+
+
+def import_prefixes(schemas: dict[str, dict]) -> dict[str, str]:
+    """The prefixes that some schemas use for imports. These are the ones that contain a version."""
+    result = {}
+    for schema in schemas.values():
+        for entry in schema.get("imports", []):
+            prefix = entry.partition(":")[0]
+            if prefix != "linkml" and prefix in schema["prefixes"]:
+                result[prefix] = schema["prefixes"][prefix]
+    return result
+
+
+def used_prefixes(schema: dict, declared: dict[str, str]) -> dict[str, str]:
+    """Those of the declared prefixes that occur anywhere in a schema."""
+    names = {*re.findall(r"([\w.-]+):", json.dumps(schema, default=str))}
+    names.add(schema.get("default_prefix"))
+    return {name: value for name, value in declared.items() if name in names}
+
+
+def add_prefixes(text: str, schemas: dict[str, dict]) -> str:
+    """Declare all prefixes that are used in the schemas that a file leads to."""
+    needed = {}
+    for schema in schemas.values():
+        needed |= used_prefixes(schema, schema.get("prefixes", {}))
+    return add_missing(edit_schema(text, {}, import_prefixes(schemas)), needed)
+
+
+def add_missing(text: str, prefixes: dict[str, str]) -> str:
+    declared = yaml.safe_load(text).get("prefixes", {})
+    return edit_schema(
+        text, {}, {p: v for p, v in prefixes.items() if p not in declared}
+    )
+
+
+def share_prefixes(texts: dict[T, str]) -> dict[T, str]:
+    """Declare what a file uses, but only another file of the same repository declares.
+
+    This goes unnoticed as long as they are used together, and is missing as soon as somebody uses that file alone.
+    """
+    schemas = {key: yaml.safe_load(text) for key, text in texts.items()}
+    declared = {}
+    for schema in schemas.values():
+        declared |= schema.get("prefixes", {})
+    return {
+        key: add_missing(text, used_prefixes(schemas[key], declared))
+        for key, text in texts.items()
+    }
+
+
+def importing_schema(files: Iterable[SchemaFile], version: str) -> dict:
+    """A schema that imports a version of some files, and does nothing else."""
+    return {
+        "name": "importing_schema",
+        "prefixes": {file.prefix: file.namespace(version) for file in files},
+        "imports": [file.curie for file in files],
+    }
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Commands
+# ----------------------------------------------------------------------------------------------------------------------
+
+
+def pinned_versions(config: Config) -> dict[str, str]:
+    """The version that main pins each upstream profile to. Fails if main is not in the expected form."""
+    pins: dict[str, set[str]] = {}
+    problems = []
+    for name, path in config.schema_files().items():
+        for imp in read_imports(read_text(path), config):
+            if imp.is_own and not imp.is_local:
+                problems.append(
+                    f"{name}: '{imp.text}' belongs to this repository, import it as '{imp.file.name}'"
+                )
+            elif imp.is_upstream and not imp.is_pinned:
+                problems.append(
+                    f"{name}: '{imp.text}' has no fixed version, run: freeze_imports.py pin {imp.file.source} VERSION"
+                )
+            elif imp.is_upstream:
+                pins.setdefault(imp.file.source, set()).add(imp.version)
+    problems += [
+        f"{source} is pinned to several versions: {sorted(v)}"
+        for source, v in pins.items()
+        if len(v) > 1
+    ]
+    if problems:
+        raise VersioningError("\n".join(problems))
+    return {source: versions.pop() for source, versions in pins.items()}
+
+
+def pin(config: Config, upstream: str, version: str) -> list[Path]:
+    """Change the version of an upstream profile in the schema files. Returns the files that changed."""
+    profile = config.get_upstream(upstream)
+    originals = {
+        path: path.read_bytes().decode("utf-8")
+        for path in config.schema_files().values()
+    }
+    texts = {path: text.replace("\r\n", "\n") for path, text in originals.items()}
+    texts = share_prefixes(texts)
+    imports = {
+        path: {
+            imp.text: imp.file
+            for imp in read_imports(text, config)
+            if imp.is_upstream and imp.file.source == upstream
+        }
+        for path, text in texts.items()
+    }
+    files = {file.name: file for used in imports.values() for file in used.values()}
+    start = importing_schema(files.values(), version)
+    schemas = {"this repository": start} | follow_imports(start)
+    # All of them change together, even if a file does not use each of them for an import
+    versions = {file.prefix: file.namespace(version) for file in profile.files.values()}
+    versions |= import_prefixes(schemas)
+
+    changed = []
+    for path, text in texts.items():
+        declared = yaml.safe_load(text).get("prefixes", {})
+        curies = {entry: file.curie for entry, file in imports[path].items()}
+        same = {name: versions[name] for name in versions if name in declared}
+        text = edit_schema(text, curies, same)
+        texts[path] = text = add_prefixes(text, schemas) if curies else text
+        if "\r\n" in originals[path]:
+            text = text.replace("\n", "\r\n")
+        if text != originals[path]:
+            path.write_bytes(text.encode("utf-8"))
+            changed.append(path)
+    # After changing the files, so that a pull request can show the problem.
+    check_prefixes({p.name: yaml.safe_load(t) for p, t in texts.items()} | schemas)
+    return changed
+
+
+def release_forms(
+    texts: dict[str, str], config: Config, version: str, local_imports: bool = False
+) -> dict[str, str]:
+    """The schema files as they are published: with versions in the prefixes, and importing each other by them.
+
+    With `local_imports`, the files still import each other as local files. LinkML makes the same of both forms, and can
+    use this one before the release is online.
+    """
+    forms = {}
+    for name, text in texts.items():
+        declared = yaml.safe_load(text)["prefixes"]
+        own = [file for file in config.files.values() if file.prefix in declared]
+        prefixes = {file.prefix: file.namespace(version) for file in own}
+        imports = {}
+        for imp in read_imports(text, config):
+            if imp.file:
+                imports[imp.text] = imp.file.curie
+                fixed = version if imp.is_own else imp.version
+                prefixes[imp.file.prefix] = imp.file.namespace(fixed)
+        forms[name] = set_version(edit_schema(text, imports, prefixes), version)
+    forms = with_all_prefixes(forms, config, version)
+    if local_imports:
+        names = {file.curie: file.name for file in config.files.values()}
+        forms = {name: edit_schema(text, names, {}) for name, text in forms.items()}
+    return forms
+
+
+def repaired_forms(
+    texts: dict[str, str], config: Config, version: str, upstream: dict[str, str]
+) -> dict[str, str]:
+    """Files that were published without versions in their imports, changed so that each import is a complete address.
+
+    Their own prefixes stay as they are, because they are part of addresses that have been published.
+    """
+    forms = {}
+    for name, text in share_prefixes(texts).items():
+        imports = {}
+        for imp in read_imports(text, config):
+            if imp.is_own:
+                imports[imp.text] = imp.file.url(version)
+            elif imp.is_upstream:
+                fixed = imp.version if imp.is_pinned else upstream.get(imp.file.source)
+                if not fixed:
+                    raise VersioningError(
+                        f"{name}: '{imp.text}' has no fixed version, add {imp.file.source}=VERSION to the command"
+                    )
+                imports[imp.text] = imp.file.url(fixed)
+        forms[name] = set_version(edit_schema(text, imports, {}), version)
+    return with_all_prefixes(forms, config, version)
+
+
+def with_all_prefixes(
+    forms: dict[str, str], config: Config, version: str
+) -> dict[str, str]:
+    """Declare all prefixes that are needed, in files that are not online yet."""
+    by_address = {config.files[name].url(version): forms[name] for name in forms}
+    result = {}
+    for name, text in forms.items():
+        schema = yaml.safe_load(text)
+        schemas = {name: schema} | follow_imports(schema, by_address)
+        check_prefixes(schemas)
+        result[name] = add_prefixes(text, schemas)
+    return result
+
+
+def import_map(config: Config, version: str, folder: Path) -> dict[str, str]:
+    """Tell LinkML to read the files of a release from a folder instead of their addresses."""
+    return {
+        file.url(version): str(folder.resolve() / name)
+        for name, file in config.files.items()
+    }
+
+
+def latest_release(pages: str) -> str:
+    """The version that `latest` points to, according to the versions.json that mike maintains."""
+    for entry in json.loads(fetch(f"{pages}/versions.json")):
+        if "latest" in entry["aliases"]:
+            return entry["version"]
+    raise VersioningError(
+        f"{pages}/versions.json has no version with the alias 'latest'"
+    )
+
+
+def show(config: Config) -> None:
+    for name, path in config.schema_files().items():
+        print(f"{name}.yaml")
+        for imp in read_imports(read_text(path), config):
+            meaning = "part of LinkML"
+            if imp.file:
+                version = imp.version or "without version"
+                meaning = (
+                    "local file" if imp.is_local else f"{imp.file.source} {version}"
+                )
+            print(f"    {imp.text:<40} {meaning}")
+    pinned_versions(config)
+
+
+def write(folder: Path, files: dict[str, str]) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (folder / name).write_bytes(text.encode("utf-8"))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        help="default: versioning.toml in the root of the repository",
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("show")
+    command = commands.add_parser("check-upstream")
+    command.add_argument("upstream")
+    command = commands.add_parser("pin")
+    command.add_argument("upstream")
+    command.add_argument("version")
+    command = commands.add_parser("release")
+    command.add_argument("version")
+    command.add_argument("--out", type=Path, required=True, metavar="DIR")
+    command.add_argument(
+        "--local-imports",
+        action="store_true",
+        help="let the files import each other as local files, to generate other formats from them",
+    )
+    command = commands.add_parser("repair")
+    command.add_argument("version")
+    command.add_argument("upstream", nargs="*", metavar="UPSTREAM=VERSION")
+    command.add_argument(
+        "--dir", type=Path, required=True, help="folder with the published files"
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        config = Config(args.config)
+        if args.command == "show":
+            show(config)
+        elif args.command == "check-upstream":
+            latest = latest_release(config.get_upstream(args.upstream).pages)
+            pinned = pinned_versions(config)[args.upstream]
+            update = str(Version(latest) > Version(pinned)).lower()
+            print(f"pinned={pinned}\nlatest={latest}\nupdate={update}")
+        elif args.command == "pin":
+            for path in pin(config, args.upstream, args.version):
+                print(f"changed: {path.name}")
+            print(f"{args.upstream} is now pinned to {args.version}")
+        elif args.command == "release":
+            pinned_versions(config)
+            texts = {name: read_text(p) for name, p in config.schema_files().items()}
+            forms = release_forms(texts, config, args.version, args.local_imports)
+            for name in config.unversioned:
+                forms[name] = read_text(config.schema_dir / f"{name}.yaml")
+            write(args.out, {f"{name}.yaml": text for name, text in forms.items()})
+            for name, file in config.files.items():
+                print(f"{args.out / name}.yaml -> {file.url(args.version)}")
+        elif args.command == "repair":
+            upstream = dict(entry.split("=", 1) for entry in args.upstream)
+            paths = {name: args.dir / f"{name}.yaml" for name in config.files}
+            texts = {name: read_text(p) for name, p in paths.items() if p.is_file()}
+            forms = repaired_forms(texts, config, args.version, upstream)
+            write(args.dir, {f"{name}.yaml": text for name, text in forms.items()})
+    except VersioningError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
     return 0
 
 

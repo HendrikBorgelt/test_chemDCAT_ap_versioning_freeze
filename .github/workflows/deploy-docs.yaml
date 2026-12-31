@@ -4,7 +4,7 @@ on:  # yamllint disable-line rule:truthy
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
-      - 'v[0-9]+.[0-9]+.[0-9]+rc[0-9]'
+      - 'v[0-9]+.[0-9]+.[0-9]+rc[0-9]+'
     branches:
       - main
   pull_request:
@@ -14,9 +14,21 @@ on:  # yamllint disable-line rule:truthy
 
 permissions: {}
 
+# A release passes through all three jobs:
+#   build-docs       tests the schema files as they are in the repository. Then writes their release form, which has the
+#                    version in all prefixes and imports, and puts it online under its version number.
+#   verify-release   uses the release by its published addresses, as any other profile would.
+#   promote-release  shows the version in the version menu, and lets `latest` point to it if it is the newest one.
+# Until the last job is done, or if one of them fails, the version is hidden and `latest` stays where it is.
+
 jobs:
   build-docs:
     runs-on: ubuntu-latest
+
+    # Jobs that write to gh-pages wait for each other, otherwise the push of the slower one would be rejected.
+    concurrency:
+      group: ${{ github.event_name == 'pull_request' && github.run_id || 'gh-pages' }}
+      queue: max
 
     # Grant GITHUB_TOKEN the permissions required to make a gh-pages deployment
     permissions:
@@ -59,13 +71,13 @@ jobs:
       - name: Install dependencies
         run: uv sync --dev --no-progress
 
+      # The if-conditions below make sure to select the right steps, depending
+      # on the job trigger. The others will be skipped.
+
       - name: Generate schema documentation
+        if: github.ref_type != 'tag' || github.event_name != 'push'
         run: |
           just gen-doc
-
-      # The if-conditions below make sure to select the right step, depending
-      # on the job trigger. Only one of the steps below will run at a time.
-      # The others will be skipped.
 
       - name: Check docs in pull requests with strict mode
         if: github.event_name == 'pull_request'
@@ -82,8 +94,105 @@ jobs:
           export SHORT_SHA=$(echo "${GITHUB_SHA}" | cut -c1-7)
           uv run mike deploy --push --update-aliases --title "dev (${SHORT_SHA})" dev
 
-      - name: Build & deploy docs for a new version tag
+      - name: Test the schema files of a new version tag
         if: github.ref_type == 'tag' && github.event_name == 'push'
+        run: just test
+
+      - name: Generate docs and schema files with the version in their prefixes for a new version tag
+        if: github.ref_type == 'tag' && github.event_name == 'push'
+        run: just prepare-website "${GITHUB_REF_NAME}"
+
+      - name: Build & deploy docs for a new version tag, still hidden
+        if: github.ref_type == 'tag' && github.event_name == 'push'
+        run: uv run mike deploy --push --prop-set hidden=true "${GITHUB_REF_NAME}"
+
+  verify-release:
+    needs: build-docs
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write  # to report a release that does not work
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: 3.13
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install dependencies
+        run: uv sync --dev --no-progress
+
+      - name: Use the release by its published addresses
+        id: verify
+        timeout-minutes: 45  # LinkML does not finish with some mistakes (https://github.com/linkml/linkml/issues/3803)
+        run: uv run python scripts/verify_release.py online "${GITHUB_REF_NAME}"
+
+      - name: Open or close the issue about this release
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.verify.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          uv run mike deploy --push --update-aliases ${{ github.ref_name }} latest
-          uv run mike set-default latest --push
+          title="Release ${GITHUB_REF_NAME} does not work by its published addresses"
+          issue=$(gh issue list --state open --search "in:title \"${title}\"" --json number --jq '.[0].number // empty')
+          if [ "${RESULT}" = success ]; then
+            if [ -n "${issue}" ]; then gh issue close "${issue}" --comment "It works now, see the [log](${RUN_URL})."; fi
+            exit 0
+          fi
+          if [ -n "${issue}" ]; then exit 0; fi
+          gh issue create --title "${title}" --body "The [log](${RUN_URL}) of \`verify-release\` says what is wrong.
+
+          The version is online, but hidden in the version menu, and \`latest\` still points to the previous release.
+
+          - If the cause was temporary, or a missing redirect at w3id.org that works by now: choose *Re-run failed jobs* in this run. This also closes the issue.
+          - If the schema files need a change: release a new version, and remove this one with \`uv run mike delete --push ${GITHUB_REF_NAME}\`."
+
+  promote-release:
+    needs: verify-release
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      queue: max
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Configure git for the bot
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: 3.13
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install dependencies
+        run: uv sync --dev --no-progress
+
+      - name: Show the version in the version menu, and make it the latest one if it is
+        run: |
+          git show origin/gh-pages:versions.json > versions.json
+          becomes_latest=$(uv run python scripts/should_update_latest.py "${GITHUB_REF_NAME}" < versions.json)
+          echo "${GITHUB_REF_NAME} becomes latest: ${becomes_latest}"
+          if [ "${becomes_latest}" = true ]; then
+            uv run mike alias --push --update-aliases "${GITHUB_REF_NAME}" latest
+            uv run mike set-default --push latest
+          fi
+          uv run mike props --push --delete hidden "${GITHUB_REF_NAME}"

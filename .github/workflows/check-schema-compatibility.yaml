@@ -1,191 +1,67 @@
 ---
 name: Check schema compatibility
 
-# Runs weekly to verify that every deployed version of chem-dcat-ap still
-# has a resolvable dcat-ap-plus dependency.
-#
-# What this workflow does
-# -----------------------
-# 1. Runs scripts/check_compatibility.py (pure stdlib — no pip install needed).
-# 2. Pushes badge.json and compatibility.html directly to the gh-pages root
-#    so they are available at stable, version-independent URLs.
-# 3. If the 'latest' version has newly become stale, opens a GitHub Issue
-#    labelled 'schema-dep-stale' to notify maintainers.
-# 4. If the 'latest' version is now valid and a stale issue is open,
-#    closes it automatically with a resolution comment.
-#
-# Stable URLs produced:
-#   badge.json          → https://<pages>/badge.json
-#   compatibility.html  → https://<pages>/compatibility.html
-#
-# No secrets required beyond the default GITHUB_TOKEN.
+# Checks once a week whether all published versions still lead to what they were released with. Publishes the result next to
+# the documentation as compatibility.html and badge.json, and keeps an issue open as long as the latest version is broken.
 
 on:  # yamllint disable-line rule:truthy
   schedule:
-    - cron: '0 6 * * 1'   # Weekly on Mondays at 06:00 UTC
-  workflow_dispatch:       # manual trigger for testing
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
 
 permissions: {}
+
+defaults:
+  run:
+    shell: bash  # stops at an error in any part of a pipe, not only in the last one
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      queue: max
     permissions:
-      contents: write   # push badge.json + compatibility.html to gh-pages
-      issues: write     # open / close the schema-dep-stale issue
-
+      contents: write
+      issues: write
     env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      TITLE: The latest version imports something that is no longer available
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
-      - name: Configure git for the bot
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: 3.13
+
+      - name: Check all published versions
+        id: check
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          uv run --no-project --with packaging --with pyyaml python scripts/check_compatibility.py --out tmp/compatibility | tee -a "${GITHUB_OUTPUT}"
 
-      # ------------------------------------------------------------------
-      # Run the compatibility check.
-      # The script uses only the standard library — no uv / pip needed.
-      # We use '|| true' so the workflow itself never fails; state changes
-      # are communicated through issues, not workflow failure status.
-      # ------------------------------------------------------------------
-      - name: Run compatibility check
-        id: compat
+      - name: Publish the result
         run: |
-          python3 scripts/check_compatibility.py \
-            --chemdcatap-url https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze \
-            --dcatapplus-url https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze \
-            --output-dir /tmp/compat_output || true
-          cat /tmp/compat_output/status.env >> "$GITHUB_OUTPUT"
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git worktree add tmp/gh-pages gh-pages
+          cp tmp/compatibility/* tmp/gh-pages/
+          cd tmp/gh-pages
+          git add compatibility.html badge.json
+          git diff --cached --quiet || git commit --message "Update compatibility of published versions"
+          git push origin gh-pages
 
-      # ------------------------------------------------------------------
-      # Push badge.json and compatibility.html to the gh-pages root.
-      # Uses a git worktree so the main checkout is untouched.
-      # [skip ci] prevents a recursive gh-pages build trigger.
-      # ------------------------------------------------------------------
-      - name: Publish badge and compatibility matrix to gh-pages
+      - name: Open or close the issue
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
         run: |
-          git fetch origin gh-pages
-          git worktree add /tmp/gh-pages gh-pages
-
-          cp /tmp/compat_output/badge.json         /tmp/gh-pages/badge.json
-          cp /tmp/compat_output/compatibility.html /tmp/gh-pages/compatibility.html
-
-          cd /tmp/gh-pages
-          git add badge.json compatibility.html
-          if git diff --staged --quiet; then
-            echo "No changes to badge or matrix — nothing to commit."
-          else
-            git commit -m "chore: update schema compatibility status [skip ci]"
-            git push origin gh-pages
-            echo "Pushed updated badge and compatibility matrix."
-          fi
-          cd -
-          git worktree remove /tmp/gh-pages
-
-      # ------------------------------------------------------------------
-      # Commit compatibility.md to main so the MkDocs page stays current.
-      # Uses the main checkout (not the gh-pages worktree).
-      # [skip ci] prevents a recursive deploy-docs trigger.
-      # ------------------------------------------------------------------
-      - name: Commit compatibility.md to main branch
-        run: |
-          cp /tmp/compat_output/compatibility.md docs/compatibility.md
-          git add docs/compatibility.md
-          if git diff --staged --quiet; then
-            echo "No changes to compatibility.md — nothing to commit."
-          else
-            git commit -m "chore: update schema compatibility matrix"
-            git push origin main
-            echo "Committed updated compatibility.md to main."
-          fi
-
-      # ------------------------------------------------------------------
-      # Create the label if it does not exist yet (idempotent).
-      # ------------------------------------------------------------------
-      - name: Ensure schema-dep-stale label exists
-        run: |
-          gh label create "schema-dep-stale" \
-            --color "e4e669" \
-            --description "Latest released version depends on an unavailable upstream schema" \
-            2>/dev/null || true
-
-      # ------------------------------------------------------------------
-      # Open a new issue only on the first run where latest is stale.
-      # If an issue already exists, it is left as-is (no duplicate).
-      # ------------------------------------------------------------------
-      - name: Open issue if latest has newly become stale
-        if: steps.compat.outputs.latest_stale == 'true'
-        run: |
-          EXISTING=$(gh issue list \
-            --label "schema-dep-stale" \
-            --state open \
-            --json number \
-            --jq '.[0].number' 2>/dev/null || echo "")
-
-          if [ -z "$EXISTING" ]; then
-            gh issue create \
-              --title "⚠️ Schema dependency stale: latest chem-dcat-ap depends on an unavailable dcat-ap-plus version" \
-              --label "schema-dep-stale" \
-              --body "$(cat <<EOF
-          ## Schema dependency broken
-
-          The weekly compatibility check found that the **latest** released version of
-          chem-dcat-ap depends on a version of dcat-ap-plus that is no longer available
-          on GitHub Pages.
-
-          | Metric | Value |
-          |--------|-------|
-          | Stale versions | ${{ steps.compat.outputs.stale_count }} of ${{ steps.compat.outputs.total_count }} |
-          | Badge status | ${{ steps.compat.outputs.badge_message }} |
-
-          See the [compatibility matrix](https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/latest/compatibility/)
-          for the full version-by-version breakdown.
-
-          ### Suggested actions
-          - Check whether the dcat-ap-plus version was deleted or moved
-          - If deleted: release a patched chem-dcat-ap version frozen to an
-            available dcat-ap-plus version
-          - If temporarily unavailable: wait for the next weekly check — this
-            issue will close automatically once the dependency is reachable again
-
-          ---
-          *This issue was opened automatically by the \`check-schema-compatibility\` workflow.*
-          *It will be closed automatically once the latest version is valid again.*
-          EOF
-          )"
-            echo "Opened new schema-dep-stale issue."
-          else
-            echo "Issue #${EXISTING} already open — skipping duplicate."
-          fi
-
-      # ------------------------------------------------------------------
-      # Auto-close the stale issue when latest is valid again.
-      # ------------------------------------------------------------------
-      - name: Close stale issue if latest is now valid
-        if: steps.compat.outputs.latest_stale == 'false'
-        run: |
-          EXISTING=$(gh issue list \
-            --label "schema-dep-stale" \
-            --state open \
-            --json number \
-            --jq '.[0].number' 2>/dev/null || echo "")
-
-          if [ -n "$EXISTING" ]; then
-            gh issue close "$EXISTING" \
-              --comment "$(cat <<EOF
-          ✅ The latest version is valid again — closing automatically.
-
-          See the [compatibility matrix](https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/latest/compatibility/)
-          for the current status of all deployed versions.
-          EOF
-          )"
-            echo "Closed issue #${EXISTING}."
-          else
-            echo "No open schema-dep-stale issue found — nothing to close."
+          issue=$(gh issue list --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')
+          if [ "${LATEST}" = broken ] && [ -z "${issue}" ]; then
+            gh issue create --title "${TITLE}" --body "See compatibility.html on the documentation website. This issue closes itself when the import works again."
+          elif [ "${LATEST}" != broken ] && [ -n "${issue}" ]; then
+            gh issue close "${issue}" --comment "All imports of the latest version work again."
           fi

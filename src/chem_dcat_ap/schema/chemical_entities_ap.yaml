@@ -32,6 +32,10 @@ prefixes:
   CHEBI: http://purl.obolibrary.org/obo/CHEBI_
   voc4cat: https://w3id.org/nfdi4cat/voc4cat_
   edam.data: http://edamontology.org/data_
+  qudt: http://qudt.org/schema/qudt/
+  CHMO: http://purl.obolibrary.org/obo/CHMO_
+  CHEMINF: http://semanticscience.org/resource/CHEMINF_
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
 default_prefix: dp-chem-entity
 default_range: string
 imports:

@@ -1,0 +1,48 @@
+# Plays through a release of the upstream profile and one of this profile. README.md in this folder says how to use it.
+name: release-chain
+
+services:
+  chain:
+    build: .
+    entrypoint: [/opt/chain/bin/python, /chain/chain.py]
+    volumes:
+      - work:/work
+      # This repository, with all changes that are not committed yet
+      - ../..:/repos/profile:ro
+      # The repository of the upstream profile. Without UPSTREAM_REPO its main branch on GitHub is used.
+      - ${UPSTREAM_REPO:-none}:/repos/upstream:ro
+    depends_on:
+      pages:
+        condition: service_healthy
+
+  # Stands in for GitHub Pages, and for the HTTPS part of w3id.org
+  pages:
+    build: .
+    command: /chain/pages.py
+    init: true
+    volumes:
+      - work:/work
+    networks:
+      default:
+        # w3id.org, and <owner>.github.io for each owner in versioning.toml
+        aliases:
+          - w3id.org
+          - nfdi-de.github.io
+          - hendrikborgelt.github.io
+    depends_on:
+      - w3id
+    healthcheck:
+      test: [CMD, curl, --silent, --insecure, --output, /dev/null, https://localhost/]
+      interval: 1s
+      retries: 30
+
+  w3id:
+    build:
+      context: w3id
+      additional_contexts:
+        # Set W3ID_ORG to a local clone to try out new rules before they are online.
+        w3id.org: ${W3ID_ORG:-https://github.com/perma-id/w3id.org.git#master}
+
+volumes:
+  work:
+  none:

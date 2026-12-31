@@ -1,0 +1,37 @@
+# Which prefix and which address each schema file has. Used by the scripts in the folder scripts/.
+#
+# {version} stands for the release tag, e.g. v0.1.0rc5. In a release, everything up to it is what the prefix stands for,
+# and the rest is how the file is imported:
+#
+#     prefixes:
+#       dp-chem: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v0.1.0rc5/
+#     imports:
+#       - dp-chem:schema/chem_dcat_ap
+
+schema_dir = "src/chem_dcat_ap/schema"
+pages = "https://nfdi-de.github.io/chem-dcat-ap"
+
+# The schema files of this repository. A new file must be added here, and its address must work, before a release.
+[files.chem_dcat_ap]
+prefix = "dp-chem"
+address = "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/{version}/schema/chem_dcat_ap"
+
+[files.chemical_entities_ap]
+prefix = "dp-chem-entity"
+address = "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/{version}/schema/chemical_entities_ap"
+
+[files.chemical_reaction_ap]
+prefix = "dp-chem-react"
+address = "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/{version}/schema/chemical_reaction_ap"
+
+[files.material_entities_ap]
+prefix = "dp-mat"
+address = "https://w3id.org/nfdi-de/dcat-ap-plus/materials/{version}/schema/material_entities_ap"
+
+# The profiles that this one builds on
+[upstream.dcat-ap-plus]
+pages = "https://nfdi-de.github.io/dcat-ap-plus"
+
+[upstream.dcat-ap-plus.files.dcat_ap_plus]
+prefix = "dp"
+address = "https://w3id.org/nfdi-de/dcat-ap-plus/{version}/schema/dcat_ap_plus"

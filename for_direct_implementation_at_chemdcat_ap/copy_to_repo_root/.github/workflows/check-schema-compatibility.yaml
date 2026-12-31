@@ -1,0 +1,67 @@
+---
+name: Check schema compatibility
+
+# Checks once a week whether all published versions still lead to what they were released with. Publishes the result next to
+# the documentation as compatibility.html and badge.json, and keeps an issue open as long as the latest version is broken.
+
+on:  # yamllint disable-line rule:truthy
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash  # stops at an error in any part of a pipe, not only in the last one
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      queue: max
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: The latest version imports something that is no longer available
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: 3.13
+
+      - name: Check all published versions
+        id: check
+        run: |
+          uv run --no-project --with packaging --with pyyaml python scripts/check_compatibility.py --out tmp/compatibility | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Publish the result
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git worktree add tmp/gh-pages gh-pages
+          cp tmp/compatibility/* tmp/gh-pages/
+          cd tmp/gh-pages
+          git add compatibility.html badge.json
+          git diff --cached --quiet || git commit --message "Update compatibility of published versions"
+          git push origin gh-pages
+
+      - name: Open or close the issue
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+        run: |
+          issue=$(gh issue list --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')
+          if [ "${LATEST}" = broken ] && [ -z "${issue}" ]; then
+            gh issue create --title "${TITLE}" --body "See compatibility.html on the documentation website. This issue closes itself when the import works again."
+          elif [ "${LATEST}" != broken ] && [ -n "${issue}" ]; then
+            gh issue close "${issue}" --comment "All imports of the latest version work again."
+          fi

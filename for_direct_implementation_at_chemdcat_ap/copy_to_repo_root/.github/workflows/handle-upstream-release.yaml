@@ -1,0 +1,106 @@
+---
+name: Handle upstream release
+
+# Looks for a new release of dcat-ap-plus once a day. If there is one, this workflow opens a pull request that changes the
+# pinned version in the schema files and regenerates what depends on it. Nothing else changes until it is merged, and
+# dcat-ap-plus does not need to know about this repository.
+#
+# Requires "Allow GitHub Actions to create and approve pull requests" in Settings > Actions > General.
+
+on:  # yamllint disable-line rule:truthy
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash  # stops at an error in any part of a pipe, not only in the last one
+
+env:
+  UPSTREAM: dcat-ap-plus  # as in versioning.toml
+
+jobs:
+  pin-new-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: 3.13
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Install dependencies
+        run: |
+          uv tool install rust-just
+          uv sync --dev --no-progress
+
+      - name: Look for a new release
+        id: check
+        run: uv run python scripts/freeze_imports.py check-upstream "${UPSTREAM}" | tee -a "${GITHUB_OUTPUT}"
+
+      # A closed pull request counts as well: somebody has decided against this version.
+      - name: Look for a pull request about it
+        id: earlier
+        if: steps.check.outputs.update == 'true'
+        run: |
+          branch="freeze/${UPSTREAM}-${{ steps.check.outputs.latest }}"
+          count=$(gh pr list --head "${branch}" --state all --json number --jq length)
+          echo "BRANCH=${branch}" >> "${GITHUB_ENV}"
+          echo "none=$([ "${count}" = 0 ] && echo true || echo false)" | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Pin the new release
+        id: pin
+        if: steps.earlier.outputs.none == 'true'
+        continue-on-error: true  # the pull request is there to show the problem
+        timeout-minutes: 15  # LinkML does not finish with some mistakes (https://github.com/linkml/linkml/issues/3803)
+        run: just pin "${UPSTREAM}" "${{ steps.check.outputs.latest }}"
+
+      - name: Test with the new release
+        id: test
+        if: steps.earlier.outputs.none == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: just test
+
+      - name: Open a pull request
+        if: steps.earlier.outputs.none == 'true'
+        env:
+          OLD: ${{ steps.check.outputs.pinned }}
+          NEW: ${{ steps.check.outputs.latest }}
+          WORKS: ${{ steps.pin.outcome == 'success' && steps.test.outcome == 'success' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git switch --create "${BRANCH}"
+          # The tests write their output in an order that depends on the computer. That is nothing to review.
+          git add --update . ':(exclude)examples/output'
+          git commit --message "Import ${UPSTREAM} ${NEW} instead of ${OLD}"
+          git push --force origin "${BRANCH}"
+
+          if [ "${WORKS}" = true ]; then
+            result="All tests pass with the new version ([log](${RUN_URL}))."
+          else
+            result="**The tests fail with the new version** ([log](${RUN_URL})). The schema files need changes before this can be merged. Push them to this branch."
+          fi
+          gh pr create --base main --head "${BRANCH}" --title "Import ${UPSTREAM} ${NEW}" --body "${UPSTREAM} ${NEW} has been released. The schema files import ${OLD} so far.
+
+          ${result}
+
+          - The usual checks start after you choose *Approve workflows to run* below, because this pull request was opened by a workflow.
+          - Published versions are not affected, they keep the version that they were released with.
+          - To skip this version, close the pull request. The next release will get a new one."

@@ -95,9 +95,10 @@
       "dcat": "http://www.w3.org/ns/dcat#",
       "dcatap": "http://data.europa.eu/r5r/",
       "dcatap_plus": "https://w3id.org/nfdi-de/dcat-ap-plus/",
+      "dcatapplus": "https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/",
       "dcterms": "http://purl.org/dc/terms/",
       "doi": "https://doi.org/",
-      "dp": "https://w3id.org/nfdi-de/dcat-ap-plus/",
+      "dp": "https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/",
       "dp-chem": "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/",
       "dp-chem-entity": "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/",
       "dp-mat": "https://w3id.org/nfdi-de/dcat-ap-plus/materials/",
@@ -108,6 +109,7 @@
       "eli": "http://data.europa.eu/eli/ontology#",
       "epos": "https://www.epos-eu.org/epos-dcat-ap#",
       "foaf": "http://xmlns.com/foaf/0.1/",
+      "iana": "https://www.iana.org/assignments/",
       "linkml": "https://w3id.org/linkml/",
       "locn": "http://www.w3.org/ns/locn#",
       "odrl": "http://www.w3.org/ns/odrl/2/",
@@ -117,6 +119,7 @@
       "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
       "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
       "schema": "http://schema.org/",
+      "shex": "http://www.w3.org/ns/shex#",
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "sosa": "http://www.w3.org/ns/sosa/",
       "spdx": "http://spdx.org/rdf/terms#",
@@ -756,7 +759,7 @@
          "@id": "dp-chem-entity:ChemicalSubstanceMixin"
       },
       "ClassifierMixin": {
-         "@id": "dcatap_plus:ClassifierMixin",
+         "@id": "dcatapplus:ClassifierMixin",
          "@context": {
             "type": {
                "@id": "dcterms:type",
@@ -1349,7 +1352,7 @@
          }
       },
       "SupportiveEntity": {
-         "@id": "dcatap_plus:SupportiveEntity"
+         "@id": "dcatapplus:SupportiveEntity"
       },
       "Surrounding": {
          "@id": "prov:Location"

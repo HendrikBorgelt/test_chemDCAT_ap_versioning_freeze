@@ -11,7 +11,7 @@ prefixes:
   # Transitional: default prefix of dcat-ap-plus up to 0.1.0rc5. While that is what the import below resolves to,
   # gen-shacl writes unexpanded IRIs such as <dcatap_plus:Dataset> without it. Remove once a release using dp is out.
   dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
-  dp: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dp: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/
   linkml: https://w3id.org/linkml/
   biolink: https://w3id.org/biolink/vocab/
   schema: http://schema.org/
@@ -50,11 +50,22 @@ prefixes:
   time: http://www.w3.org/2006/time#
   REX: http://purl.obolibrary.org/obo/REX_
   ENVO: http://purl.obolibrary.org/obo/ENVO_
+  spdx: http://spdx.org/rdf/terms#
+  odrl: http://www.w3.org/ns/odrl/2/
+  eli: http://data.europa.eu/eli/ontology#
+  locn: http://www.w3.org/ns/locn#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  adms: http://www.w3.org/ns/adms#
+  dcatap: http://data.europa.eu/r5r/
+  iana: https://www.iana.org/assignments/
+  epos: https://www.epos-eu.org/epos-dcat-ap#
+  dcatapplus: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/
+  shex: http://www.w3.org/ns/shex#
 default_prefix: dp-chem-react
 default_range: string
 imports:
   - linkml:types
-  - dp:latest/schema/dcat_ap_plus
+  - dp:schema/dcat_ap_plus
   - chemical_entities_ap
 
 classes:
