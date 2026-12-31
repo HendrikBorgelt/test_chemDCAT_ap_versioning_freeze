@@ -86,10 +86,7 @@
                 },
                 "id": {
                     "description": "A slot to provide an URI for an entity within this schema.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "other_identifier": {
                     "description": "The slot to provide a secondary identifier of the Activity.",
@@ -863,15 +860,8 @@
         },
         "Atom": {
             "additionalProperties": false,
-            "description": "A MaterialEntity constituting the smallest component of an element having the chemical properties of the element.",
+            "description": "An Entity constituting the smallest component of a chemical element having the chemical properties of the element.",
             "properties": {
-                "alternative_label": {
-                    "description": "The slot to specify an alternative label, name or title for a MaterialEntity.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "description": {
                     "description": "The slot to provide a description for the Entity.",
                     "type": [
@@ -879,54 +869,10 @@
                         "null"
                     ]
                 },
-                "has_density": {
-                    "description": "The slot to provide the Density of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Density"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_mass": {
-                    "description": "The slot to provide the Mass of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Mass"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_molar_mass": {
-                    "description": "The slot to provide the MolarMass of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/MolarMass"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_part": {
-                    "description": "The slot to provide the parts of a MaterialEntity.",
+                    "description": "A slot to provide a part of the Entity.",
                     "items": {
-                        "$ref": "#/$defs/MaterialEntity"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
-                    "description": "The slot to specify the physical state of a MaterialEntity."
-                },
-                "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Pressure"
+                        "$ref": "#/$defs/Entity"
                     },
                     "type": [
                         "array",
@@ -953,69 +899,9 @@
                         "null"
                     ]
                 },
-                "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Temperature"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_volume": {
-                    "description": "The slot to provide the Volume of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Volume"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "id": {
                     "description": "A slot to provide an URI for an entity within this schema.",
                     "type": "string"
-                },
-                "inchi": {
-                    "description": "The slot to provide the InChi descriptor of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/InChi"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "inchikey": {
-                    "description": "The slot to provide the InChiKey of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/InChIKey"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "iupac_name": {
-                    "description": "The slot to provide the IUPAC name of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/IUPACName"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "molecular_formula": {
-                    "description": "The slot to provide the IUPAC formula of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/MolecularFormula"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
                 },
                 "other_identifier": {
                     "description": "A slot to provide a secondary identifier of the Entity.",
@@ -1040,16 +926,6 @@
                 "rdf_type": {
                     "$ref": "#/$defs/DefinedTerm",
                     "description": "The slot to provide the Atom as a ChEBI ID from the atom (CHEBI:33250) branch."
-                },
-                "smiles": {
-                    "description": "The slot to provide the canonical SMILES descriptor of a ChemicalEntity.",
-                    "items": {
-                        "$ref": "#/$defs/SMILES"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
                 },
                 "title": {
                     "description": "The slot to provide a title for the Entity.",
@@ -1483,16 +1359,6 @@
                         "null"
                     ]
                 },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_ph_value": {
                     "description": "The slot to provide the PHValue of a ChemicalSubstance.",
                     "items": {
@@ -1504,11 +1370,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -1538,7 +1411,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -1664,37 +1537,10 @@
             "additionalProperties": false,
             "description": "Any constitutionally or isotopically distinct atom, molecule, ion, ion pair, radical, radical ion, complex, conformer etc., identifiable as a separately distinguishable entity.",
             "properties": {
-                "alternative_label": {
-                    "description": "The slot to specify an alternative label, name or title for a MaterialEntity.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
                 "description": {
                     "description": "The slot to provide a description for the Entity.",
                     "type": [
                         "string",
-                        "null"
-                    ]
-                },
-                "has_density": {
-                    "description": "The slot to provide the Density of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Density"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_mass": {
-                    "description": "The slot to provide the Mass of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Mass"
-                    },
-                    "type": [
-                        "array",
                         "null"
                     ]
                 },
@@ -1709,23 +1555,9 @@
                     ]
                 },
                 "has_part": {
-                    "description": "The slot to provide the parts of a MaterialEntity.",
+                    "description": "The slot to provide the parts of a ChemicalEntity that are themself chemical entities.",
                     "items": {
-                        "$ref": "#/$defs/MaterialEntity"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
-                    "description": "The slot to specify the physical state of a MaterialEntity."
-                },
-                "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Pressure"
+                        "$ref": "#/$defs/ChemicalEntity"
                     },
                     "type": [
                         "array",
@@ -1746,26 +1578,6 @@
                     "description": "The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity",
                     "items": {
                         "$ref": "#/$defs/QuantitativeAttribute"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Temperature"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_volume": {
-                    "description": "The slot to provide the Volume of a MaterialEntity.",
-                    "items": {
-                        "$ref": "#/$defs/Volume"
                     },
                     "type": [
                         "array",
@@ -1950,30 +1762,10 @@
                         "null"
                     ]
                 },
-                "has_molar_equivalent": {
-                    "description": "A slot to provide the MolarEquivalent of a ChemicalSubstance, such as the DissolvingSubstance, Starting Material or Reactant, within the context of a chemical reaction.",
-                    "items": {
-                        "$ref": "#/$defs/MolarEquivalent"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_part": {
                     "description": "The slot to provide the parts of a MaterialEntity.",
                     "items": {
                         "$ref": "#/$defs/MaterialEntity"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
                     },
                     "type": [
                         "array",
@@ -1991,11 +1783,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -2025,7 +1824,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -2129,7 +1928,7 @@
                     ]
                 },
                 "generated_product": {
-                    "description": "The slot to specify the Product of a ChemicalReaction.",
+                    "description": "The slot to specify the Product(s) of a ChemicalReaction.",
                     "items": {
                         "$ref": "#/$defs/ChemicalProduct"
                     },
@@ -2218,8 +2017,11 @@
                 },
                 "has_reaction_step": {
                     "description": "A slot to specify a step (part) of a ChemicalReaction that is itself a ChemicalReaction.",
+                    "items": {
+                        "$ref": "#/$defs/ChemicalReaction"
+                    },
                     "type": [
-                        "string",
+                        "array",
                         "null"
                     ]
                 },
@@ -2350,7 +2152,7 @@
                     ]
                 },
                 "used_starting_material": {
-                    "description": "The slot to specify the Reagent(s) of a ChemicalReaction.",
+                    "description": "The slot to specify the StartingMaterial(s) of a ChemicalReaction.",
                     "items": {
                         "$ref": "#/$defs/StartingMaterial"
                     },
@@ -2364,6 +2166,152 @@
                 "id"
             ],
             "title": "ChemicalReaction",
+            "type": "object"
+        },
+        "ChemicalSubstanceMixin": {
+            "additionalProperties": false,
+            "description": "A LinkML mixin used to pass down properties common to all material entities that are described in a chemical context via being composed of chemical entities (e.g. atom, molecule, ion, ion pair, radical, complex, conformer etc., ) of the same type or of different types.",
+            "properties": {
+                "alternative_label": {
+                    "description": "The slot to specify an alternative label, name or title for a MaterialEntity.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "composed_of": {
+                    "description": "The slot to provide the chemical entities of which a ChemicalSubstance is composed of.",
+                    "items": {
+                        "$ref": "#/$defs/ChemicalEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_amount": {
+                    "description": "The slot to provide the AmountConcentration of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/AmountOfSubstance"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_concentration": {
+                    "description": "The slot to provide the Concentration of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/Concentration"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_density": {
+                    "description": "The slot to provide the Density of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Density"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_mass": {
+                    "description": "The slot to provide the Mass of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Mass"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_ph_value": {
+                    "description": "The slot to provide the PHValue of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/PHValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_physical_state": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the physical state of a MaterialEntity."
+                },
+                "has_pressure": {
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Pressure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_temperature": {
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Temperature"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_volume": {
+                    "description": "The slot to provide the Volume of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Volume"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "ChemicalSubstanceMixin",
+            "type": "object"
+        },
+        "ClassifierMixin": {
+            "additionalProperties": false,
+            "description": "A mixin with which an entity of this schema can be classified via an additional rdf:type or dcterms:type assertion.",
+            "properties": {
+                "rdf_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the ontology class that is instantiated by an entity."
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "This slot is described in more detail within the class in which it is used."
+                }
+            },
+            "title": "ClassifierMixin",
             "type": "object"
         },
         "Concentration": {
@@ -3797,16 +3745,6 @@
                         "null"
                     ]
                 },
-                "has_molar_equivalent": {
-                    "description": "A slot to provide the MolarEquivalent of a ChemicalSubstance, such as the DissolvingSubstance, Starting Material or Reactant, within the context of a chemical reaction.",
-                    "items": {
-                        "$ref": "#/$defs/MolarEquivalent"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_part": {
                     "description": "The slot to specify parts of an AgenticEntity that are themselves AgenticEntities.",
                     "items": {
@@ -3838,11 +3776,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -3872,7 +3817,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -5096,11 +5041,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -5130,7 +5082,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -5269,11 +5221,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -5303,7 +5262,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -5390,6 +5349,82 @@
                 "id"
             ],
             "title": "MaterialSample",
+            "type": "object"
+        },
+        "MaterialisticMixin": {
+            "additionalProperties": false,
+            "description": "A LinkML mixin used to pass down properties common to all material entities. It is needed for example to have MaterialSample have the same properties as MaterialEntity, although it is defined as a subclass of EvaluatedEntity.",
+            "properties": {
+                "alternative_label": {
+                    "description": "The slot to specify an alternative label, name or title for a MaterialEntity.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "has_density": {
+                    "description": "The slot to provide the Density of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Density"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_mass": {
+                    "description": "The slot to provide the Mass of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Mass"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_physical_state": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the physical state of a MaterialEntity."
+                },
+                "has_pressure": {
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Pressure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_temperature": {
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Temperature"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_volume": {
+                    "description": "The slot to provide the Volume of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Volume"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "MaterialisticMixin",
             "type": "object"
         },
         "MediaType": {
@@ -5799,9 +5834,9 @@
             "description": "",
             "enum": [
                 "SOLID",
-                "CRYSTAL",
                 "LIQUID",
-                "GASEOUS"
+                "GASEOUS",
+                "PLASMA"
             ],
             "title": "PhysicalStateEnum",
             "type": "string"
@@ -5870,6 +5905,122 @@
                 }
             },
             "title": "Policy",
+            "type": "object"
+        },
+        "PolymerMixin": {
+            "additionalProperties": false,
+            "description": "A LinkML mixin used to pass down properties common to all chemical substances that are composed of macromolecules of different kinds and which may be differentiated by composition, length, degree of branching etc..",
+            "properties": {
+                "alternative_label": {
+                    "description": "The slot to specify an alternative label, name or title for a MaterialEntity.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "composed_of": {
+                    "description": "The slot to provide the chemical entities of which a ChemicalSubstance is composed of.",
+                    "items": {
+                        "$ref": "#/$defs/ChemicalEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_amount": {
+                    "description": "The slot to provide the AmountConcentration of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/AmountOfSubstance"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_concentration": {
+                    "description": "The slot to provide the Concentration of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/Concentration"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_density": {
+                    "description": "The slot to provide the Density of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Density"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_mass": {
+                    "description": "The slot to provide the Mass of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Mass"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_ph_value": {
+                    "description": "The slot to provide the PHValue of a ChemicalSubstance.",
+                    "items": {
+                        "$ref": "#/$defs/PHValue"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_physical_state": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the physical state of a MaterialEntity."
+                },
+                "has_pressure": {
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Pressure"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_temperature": {
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Temperature"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_volume": {
+                    "description": "The slot to provide the Volume of a MaterialEntity.",
+                    "items": {
+                        "$ref": "#/$defs/Volume"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "PolymerMixin",
             "type": "object"
         },
         "PolymerSample": {
@@ -5951,30 +6102,10 @@
                         "null"
                     ]
                 },
-                "has_molar_equivalent": {
-                    "description": "A slot to provide the MolarEquivalent of a ChemicalSubstance, such as the DissolvingSubstance, Starting Material or Reactant, within the context of a chemical reaction.",
-                    "items": {
-                        "$ref": "#/$defs/MolarEquivalent"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_part": {
                     "description": "A slot to provide a part of the Entity.",
                     "items": {
                         "$ref": "#/$defs/Entity"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
                     },
                     "type": [
                         "array",
@@ -5992,11 +6123,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -6026,7 +6164,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -6322,6 +6460,575 @@
             "title": "QuantitativeAttribute",
             "type": "object"
         },
+        "ReactionMonitoring": {
+            "additionalProperties": false,
+            "description": "A DataGeneratingActivity that produces data about a ChemicalReaction, such as reaction monitoring, experimental documentation, or a combined recording-and-evaluation workflow. This is a coarse-grained convenience shape that does not distinguish between raw experimental recording and subsequent data evaluation. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw data from derived results.",
+            "properties": {
+                "carried_out_by": {
+                    "description": "The slot to specify the AgenticEntity that played a certain part in carrying out the Activity, either via having a specific role, function or disposition that was realized in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/AgenticEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "The slot to provide a description for the Activity.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "evaluated_activity": {
+                    "description": "The slot to specify the ChemicalReaction being recorded.",
+                    "items": {
+                        "$ref": "#/$defs/ChemicalReaction"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "evaluated_entity": {
+                    "description": "The slot to specify the Entity about which the DataGeneratingActivity produced information.",
+                    "items": {
+                        "$ref": "#/$defs/EvaluatedEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_input_activity": {
+                    "description": "The slot to provide a previous Activity that informed the Activity by being causally via a shared participant.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_input_entity": {
+                    "description": "The slot to specify the Entity that was used as an input of an Activity that is to be changed, consumed or transformed.",
+                    "items": {
+                        "$ref": "#/$defs/Entity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_output_entity": {
+                    "description": "The slot to specify the Entity that was generated as an output of an Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Entity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_part": {
+                    "description": "The slot to provide an Activity that is part of the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_qualitative_attribute": {
+                    "description": "The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity",
+                    "items": {
+                        "$ref": "#/$defs/QualitativeAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_quantitative_attribute": {
+                    "description": "The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity",
+                    "items": {
+                        "$ref": "#/$defs/QuantitativeAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A slot to provide an URI for an entity within this schema.",
+                    "type": "string"
+                },
+                "occurred_in": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Surrounding"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the Surrounding in which an Activity took place."
+                },
+                "other_identifier": {
+                    "description": "The slot to provide a secondary identifier of the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "part_of": {
+                    "description": "The slot to provide an Activity of which the Activity is a part.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rdf_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the ontology class that is instantiated by an entity."
+                },
+                "realized_plan": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Plan"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity."
+                },
+                "title": {
+                    "description": "The slot to provide a title for the Activity.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "This slot is described in more detail within the class in which it is used."
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "ReactionMonitoring",
+            "type": "object"
+        },
+        "ReactionMonitoringDataset": {
+            "additionalProperties": false,
+            "description": "A Dataset about a ChemicalReaction that was produced by a ReactionMonitoring activity. This is a coarse-grained convenience shape that conflates experimental documentation and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish reaction monitoring from subsequent data evaluation should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.",
+            "properties": {
+                "access_rights": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RightsStatement"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Information that indicates whether the Dataset is publicly accessible, has access restrictions or is not public."
+                },
+                "applicable_legislation": {
+                    "description": "The legislation that mandates the creation or management of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/LegalResource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "conforms_to": {
+                    "description": "An implementing rule or other specification.",
+                    "items": {
+                        "$ref": "#/$defs/Standard"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contact_point": {
+                    "description": "Contact information that can be used for sending comments about the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Kind"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "creator": {
+                    "description": "An entity responsible for producing the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Agent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "dataset_distribution": {
+                    "description": "An available Distribution for the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Distribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A free-text account of the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "documentation": {
+                    "description": "A page or document about this Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Document"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "frequency": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Frequency"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The frequency at which the Dataset is updated."
+                },
+                "geographical_coverage": {
+                    "description": "A geographic region that is covered by the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Location"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_version": {
+                    "description": "A related Dataset that is a version, edition, or adaptation of the described Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Dataset"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A slot to provide an URI for an entity within this schema.",
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "The main identifier for the Dataset, e.g. the URI or other unique identifier in the context of the Catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "in_series": {
+                    "description": "A dataset series of which the dataset is part.",
+                    "items": {
+                        "$ref": "#/$defs/DatasetSeries"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_about_activity": {
+                    "description": "The slot to specify the ChemicalReaction this dataset is about.",
+                    "items": {
+                        "$ref": "#/$defs/ChemicalReaction"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_about_entity": {
+                    "description": "A slot to provide the EvaluatedEntity a Dataset is about.",
+                    "items": {
+                        "$ref": "#/$defs/EvaluatedEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_referenced_by": {
+                    "description": "A related resource, such as a publication, that references, cites, or otherwise points to the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Resource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "keyword": {
+                    "description": "A keyword or tag describing the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "landing_page": {
+                    "description": "A web page that provides access to the Dataset, its Distributions and/or additional information.",
+                    "items": {
+                        "$ref": "#/$defs/Document"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "language": {
+                    "description": "A language of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/LinguisticSystem"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "modification_date": {
+                    "description": "The most recent date on which the Dataset was changed or modified.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "other_identifier": {
+                    "description": "A secondary identifier of the Dataset",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "provenance": {
+                    "description": "A statement about the lineage of a Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/ProvenanceStatement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "publisher": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "An entity (organisation) responsible for making the Dataset available."
+                },
+                "qualified_attribution": {
+                    "description": "An Agent having some form of responsibility for the resource.",
+                    "items": {
+                        "$ref": "#/$defs/Attribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualified_relation": {
+                    "description": "A description of a relationship with another resource.",
+                    "items": {
+                        "$ref": "#/$defs/Relationship"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "related_resource": {
+                    "description": "A related resource.",
+                    "items": {
+                        "$ref": "#/$defs/Resource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "release_date": {
+                    "description": "The date of formal issuance (e.g., publication) of the Dataset.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sample": {
+                    "description": "A sample distribution of the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Distribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "A related Dataset from which the described Dataset is derived.",
+                    "items": {
+                        "$ref": "#/$defs/Dataset"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "spatial_resolution": {
+                    "description": "The minimum spatial separation resolvable in a dataset, measured in meters.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "temporal_coverage": {
+                    "description": "A temporal period that the Dataset covers.",
+                    "items": {
+                        "$ref": "#/$defs/PeriodOfTime"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "temporal_resolution": {
+                    "description": "The minimum time period resolvable in the dataset.",
+                    "pattern": "-?P((([0-9]+Y([0-9]+M)?([0-9]+D)?|([0-9]+M)([0-9]+D)?|([0-9]+D))(T(([0-9]+H)([0-9]+M)?([0-9]+(\\.[0-9]+)?S)?|([0-9]+M)([0-9]+(\\.[0-9]+)?S)?|([0-9]+(\\.[0-9]+)?S)))?)|(T(([0-9]+H)([0-9]+M)?([0-9]+(\\.[0-9]+)?S)?|([0-9]+M)([0-9]+(\\.[0-9]+)?S)?|([0-9]+(\\.[0-9]+)?S))))",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "theme": {
+                    "description": "A category of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A name given to the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "type": {
+                    "description": "A type of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "description": "The version indicator (name or identifier) of a resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version_notes": {
+                    "description": "A description of the differences between this version and a previous version of the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "was_generated_by": {
+                    "description": "The slot to specify the ReactionMonitoring activity that produced this dataset.",
+                    "items": {
+                        "$ref": "#/$defs/ReactionMonitoring"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "description",
+                "title",
+                "was_generated_by",
+                "id"
+            ],
+            "title": "ReactionMonitoringDataset",
+            "type": "object"
+        },
         "Reactor": {
             "additionalProperties": false,
             "description": "A reactor is a container for controlling a biological or chemical reaction or process.",
@@ -6371,11 +7078,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -6405,7 +7119,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -6572,16 +7286,6 @@
                         "null"
                     ]
                 },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_ph_value": {
                     "description": "The slot to provide the PHValue of a ChemicalSubstance.",
                     "items": {
@@ -6593,11 +7297,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -6627,7 +7338,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -7067,16 +7778,6 @@
                         "null"
                     ]
                 },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_ph_value": {
                     "description": "The slot to provide the PHValue of a ChemicalSubstance.",
                     "items": {
@@ -7088,11 +7789,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -7122,7 +7830,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -7280,30 +7988,10 @@
                         "null"
                     ]
                 },
-                "has_molar_equivalent": {
-                    "description": "A slot to provide the MolarEquivalent of a ChemicalSubstance, such as the DissolvingSubstance, Starting Material or Reactant, within the context of a chemical reaction.",
-                    "items": {
-                        "$ref": "#/$defs/MolarEquivalent"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
                 "has_part": {
                     "description": "A slot to provide a part of the Entity.",
                     "items": {
                         "$ref": "#/$defs/Entity"
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "has_percentage_of_total": {
-                    "description": "A slot to specify the percentage of a specific ChemicalSubstance in relation to the total amount of that same substance used across a multi-step reaction.",
-                    "items": {
-                        "$ref": "#/$defs/PercentageOfTotal"
                     },
                     "type": [
                         "array",
@@ -7321,11 +8009,18 @@
                     ]
                 },
                 "has_physical_state": {
-                    "$ref": "#/$defs/PhysicalStateEnum",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/PhysicalStateEnum"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The slot to specify the physical state of a MaterialEntity."
                 },
                 "has_pressure": {
-                    "description": "The slot to provide the Pressure of a MaterialEntity.",
+                    "description": "The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Pressure"
                     },
@@ -7355,7 +8050,7 @@
                     ]
                 },
                 "has_temperature": {
-                    "description": "The slot to provide the Temperature of a MaterialEntity.",
+                    "description": "The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.",
                     "items": {
                         "$ref": "#/$defs/Temperature"
                     },
@@ -7442,6 +8137,575 @@
                 "id"
             ],
             "title": "SubstanceSample",
+            "type": "object"
+        },
+        "SubstanceSampleCharacterization": {
+            "additionalProperties": false,
+            "description": "A DataGeneratingActivity that produces data about a SubstanceSample, such as a spectroscopic measurement, a physical property determination, or a combined measurement-and-analysis workflow. This is a coarse-grained convenience shape that does not distinguish between raw data acquisition and subsequent data processing or analysis. Domain-specific sub-profiles that need this distinction should define their own DataGeneratingActivity subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw measurement from derived results.",
+            "properties": {
+                "carried_out_by": {
+                    "description": "The slot to specify the AgenticEntity that played a certain part in carrying out the Activity, either via having a specific role, function or disposition that was realized in the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/AgenticEntity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "The slot to provide a description for the Activity.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "evaluated_activity": {
+                    "description": "The slot to specify the Activity about which the DataGeneratingActivity produced information.",
+                    "items": {
+                        "$ref": "#/$defs/EvaluatedActivity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "evaluated_entity": {
+                    "description": "The slot to specify the SubstanceSample being characterized.",
+                    "items": {
+                        "$ref": "#/$defs/SubstanceSample"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_input_activity": {
+                    "description": "The slot to provide a previous Activity that informed the Activity by being causally via a shared participant.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_input_entity": {
+                    "description": "The slot to specify the Entity that was used as an input of an Activity that is to be changed, consumed or transformed.",
+                    "items": {
+                        "$ref": "#/$defs/Entity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "had_output_entity": {
+                    "description": "The slot to specify the Entity that was generated as an output of an Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Entity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_part": {
+                    "description": "The slot to provide an Activity that is part of the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_qualitative_attribute": {
+                    "description": "The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity",
+                    "items": {
+                        "$ref": "#/$defs/QualitativeAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_quantitative_attribute": {
+                    "description": "The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity",
+                    "items": {
+                        "$ref": "#/$defs/QuantitativeAttribute"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A slot to provide an URI for an entity within this schema.",
+                    "type": "string"
+                },
+                "occurred_in": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Surrounding"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the Surrounding in which an Activity took place."
+                },
+                "other_identifier": {
+                    "description": "The slot to provide a secondary identifier of the Activity.",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "part_of": {
+                    "description": "The slot to provide an Activity of which the Activity is a part.",
+                    "items": {
+                        "$ref": "#/$defs/Activity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "rdf_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the ontology class that is instantiated by an entity."
+                },
+                "realized_plan": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Plan"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The slot to specify the Plan (i.e. directive information or procedure) that was realized by an Activity."
+                },
+                "title": {
+                    "description": "The slot to provide a title for the Activity.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/DefinedTerm"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "This slot is described in more detail within the class in which it is used."
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "SubstanceSampleCharacterization",
+            "type": "object"
+        },
+        "SubstanceSampleCharacterizationDataset": {
+            "additionalProperties": false,
+            "description": "A Dataset about a SubstanceSample that was produced by a SubstanceSampleCharacterization activity. This is a coarse-grained convenience shape that conflates measurement and analysis into a single data-generating activity. Domain-specific sub-profiles that need to distinguish raw measurement from post-processing or structure assignment should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.",
+            "properties": {
+                "access_rights": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/RightsStatement"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Information that indicates whether the Dataset is publicly accessible, has access restrictions or is not public."
+                },
+                "applicable_legislation": {
+                    "description": "The legislation that mandates the creation or management of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/LegalResource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "conforms_to": {
+                    "description": "An implementing rule or other specification.",
+                    "items": {
+                        "$ref": "#/$defs/Standard"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "contact_point": {
+                    "description": "Contact information that can be used for sending comments about the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Kind"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "creator": {
+                    "description": "An entity responsible for producing the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Agent"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "dataset_distribution": {
+                    "description": "An available Distribution for the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Distribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "description": {
+                    "description": "A free-text account of the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "documentation": {
+                    "description": "A page or document about this Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Document"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "frequency": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Frequency"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "The frequency at which the Dataset is updated."
+                },
+                "geographical_coverage": {
+                    "description": "A geographic region that is covered by the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Location"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "has_version": {
+                    "description": "A related Dataset that is a version, edition, or adaptation of the described Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Dataset"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A slot to provide an URI for an entity within this schema.",
+                    "type": "string"
+                },
+                "identifier": {
+                    "description": "The main identifier for the Dataset, e.g. the URI or other unique identifier in the context of the Catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "in_series": {
+                    "description": "A dataset series of which the dataset is part.",
+                    "items": {
+                        "$ref": "#/$defs/DatasetSeries"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_about_activity": {
+                    "description": "A slot to provide the EvaluatedActivity a Dataset is about.",
+                    "items": {
+                        "$ref": "#/$defs/EvaluatedActivity"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_about_entity": {
+                    "description": "The slot to specify the SubstanceSample this dataset is about.",
+                    "items": {
+                        "$ref": "#/$defs/SubstanceSample"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "is_referenced_by": {
+                    "description": "A related resource, such as a publication, that references, cites, or otherwise points to the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Resource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "keyword": {
+                    "description": "A keyword or tag describing the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "landing_page": {
+                    "description": "A web page that provides access to the Dataset, its Distributions and/or additional information.",
+                    "items": {
+                        "$ref": "#/$defs/Document"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "language": {
+                    "description": "A language of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/LinguisticSystem"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "modification_date": {
+                    "description": "The most recent date on which the Dataset was changed or modified.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "other_identifier": {
+                    "description": "A secondary identifier of the Dataset",
+                    "items": {
+                        "$ref": "#/$defs/Identifier"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "provenance": {
+                    "description": "A statement about the lineage of a Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/ProvenanceStatement"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "publisher": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Agent"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "An entity (organisation) responsible for making the Dataset available."
+                },
+                "qualified_attribution": {
+                    "description": "An Agent having some form of responsibility for the resource.",
+                    "items": {
+                        "$ref": "#/$defs/Attribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "qualified_relation": {
+                    "description": "A description of a relationship with another resource.",
+                    "items": {
+                        "$ref": "#/$defs/Relationship"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "related_resource": {
+                    "description": "A related resource.",
+                    "items": {
+                        "$ref": "#/$defs/Resource"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "release_date": {
+                    "description": "The date of formal issuance (e.g., publication) of the Dataset.",
+                    "format": "date",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "sample": {
+                    "description": "A sample distribution of the dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Distribution"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "source": {
+                    "description": "A related Dataset from which the described Dataset is derived.",
+                    "items": {
+                        "$ref": "#/$defs/Dataset"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "spatial_resolution": {
+                    "description": "The minimum spatial separation resolvable in a dataset, measured in meters.",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "temporal_coverage": {
+                    "description": "A temporal period that the Dataset covers.",
+                    "items": {
+                        "$ref": "#/$defs/PeriodOfTime"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "temporal_resolution": {
+                    "description": "The minimum time period resolvable in the dataset.",
+                    "pattern": "-?P((([0-9]+Y([0-9]+M)?([0-9]+D)?|([0-9]+M)([0-9]+D)?|([0-9]+D))(T(([0-9]+H)([0-9]+M)?([0-9]+(\\.[0-9]+)?S)?|([0-9]+M)([0-9]+(\\.[0-9]+)?S)?|([0-9]+(\\.[0-9]+)?S)))?)|(T(([0-9]+H)([0-9]+M)?([0-9]+(\\.[0-9]+)?S)?|([0-9]+M)([0-9]+(\\.[0-9]+)?S)?|([0-9]+(\\.[0-9]+)?S))))",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "theme": {
+                    "description": "A category of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "title": {
+                    "description": "A name given to the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "type": {
+                    "description": "A type of the Dataset.",
+                    "items": {
+                        "$ref": "#/$defs/Concept"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "description": "The version indicator (name or identifier) of a resource.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "version_notes": {
+                    "description": "A description of the differences between this version and a previous version of the Dataset.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "was_generated_by": {
+                    "description": "The slot to specify the SubstanceCharacterization activity that produced this dataset.",
+                    "items": {
+                        "$ref": "#/$defs/SubstanceSampleCharacterization"
+                    },
+                    "type": "array"
+                }
+            },
+            "required": [
+                "description",
+                "title",
+                "was_generated_by",
+                "id"
+            ],
+            "title": "SubstanceSampleCharacterizationDataset",
             "type": "object"
         },
         "SupportiveEntity": {
@@ -7737,11 +9001,11 @@
             "type": "object"
         }
     },
-    "$id": "https://hendrikborgelt.github.io/test_chemDCAT_ap_versioning_freeze/chemistry/",
+    "$id": "https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "metamodel_version": "1.7.0",
+    "metamodel_version": "1.12.0",
     "title": "chem-dcat-ap",
     "type": "object",
-    "version": "0.1.0rc1.post1.dev0+b86ffb3"
+    "version": "0.1.0rc4.post11.dev0+9f8e31c2"
 }

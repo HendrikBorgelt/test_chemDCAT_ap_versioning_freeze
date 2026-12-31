@@ -14,14 +14,14 @@
         <link rel="prev" href="../elements/overview/">
       
       
-        <link rel="next" href="../compatibility/">
+        <link rel="next" href="../about/">
       
       
         
       
       
       <link rel="icon" href="../images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -84,7 +84,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#versioning-of-the-dcat-ap-plus-model" class="md-skip">
+        <a href="#versioning-of-chemdcat-ap" class="md-skip">
           Skip to content
         </a>
       
@@ -339,6 +339,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Versioning
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -356,33 +374,108 @@
 
       </a>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../compatibility/" class="md-nav__link">
         
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
   
   
-  <span class="md-ellipsis">
+  
     
   
-    Compatibility
   
-
-    
-  </span>
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-scheme-schemaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning scheme: SchemaVer
+      
+    </span>
+  </a>
   
+    <nav class="md-nav" aria-label="Versioning scheme: SchemaVer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples-of-each-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples of each level
+      
+    </span>
+  </a>
   
-
-      </a>
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-dcat-ap-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to DCAT-AP+ versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-in-prefixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions in prefixes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importing-chemdcat-ap-in-another-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing ChemDCAT-AP in another schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publishing-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing a version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dynamic-versioning-in-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic versioning in development
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -434,6 +527,97 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#versioning-scheme-schemaver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioning scheme: SchemaVer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Versioning scheme: SchemaVer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#examples-of-each-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples of each level
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-dcat-ap-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to DCAT-AP+ versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versions-in-prefixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versions in prefixes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importing-chemdcat-ap-in-another-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing ChemDCAT-AP in another schema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publishing-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publishing a version
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dynamic-versioning-in-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic versioning in development
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -452,16 +636,187 @@
   
 
 
-<h1 id="versioning-of-the-dcat-ap-plus-model">Versioning of the dcat-ap-plus model</h1>
-<p>The versioning of the dcat-ap-plus model is following the <strong>SchemaVer</strong> scheme proposed in a <a href="https://snowplow.io/blog/introducing-schemaver-for-semantic-versioning-of-schemas">snowplow blog post</a>. The same principles are applied for the <a href="https://github.com/HumanCellAtlas/metadata-schema/blob/master/docs/evolution.md#schema-versioning">HCA schema versioning</a>. SchemaVer is also adapted by <a href="https://github.com/OpenLineage/OpenLineage/blob/main/spec/Versioning.md">openlineage</a>.</p>
-<p><strong>SchemaVer</strong>: Given a version number MODEL.REVISION.ADDITION, increment the</p>
+<h1 id="versioning-of-chemdcat-ap">Versioning of ChemDCAT-AP</h1>
+<h2 id="versioning-scheme-schemaver">Versioning scheme: SchemaVer</h2>
+<p>ChemDCAT-AP follows the <strong>SchemaVer</strong> scheme (<a href="https://snowplow.io/blog/introducing-schemaver-for-semantic-versioning-of-schemas">introduced by Snowplow</a>, also used by <a href="https://github.com/HumanCellAtlas/metadata-schema/blob/master/docs/evolution.md#schema-versioning">Human Cell Atlas</a> and <a href="https://github.com/OpenLineage/OpenLineage/blob/main/spec/Versioning.md">OpenLineage</a>). SchemaVer is designed for data schemas, where the critical question is <em>"will existing data still validate?"</em>, unlike SemVer, which is designed for code APIs.</p>
+<p>Given a version number <strong>MODEL.REVISION.ADDITION</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Increment</th>
+<th>When</th>
+<th>Effect on existing data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MODEL</strong></td>
+<td>A breaking schema change that prevents interaction with <em>any</em> historical data (e.g. removing a mandatory slot, changing a <code>class_uri</code>)</td>
+<td>All existing data must be migrated</td>
+</tr>
+<tr>
+<td><strong>REVISION</strong></td>
+<td>A schema change that may prevent interaction with <em>some</em> historical data (e.g. making an optional slot mandatory, narrowing a range)</td>
+<td>Some existing data may need updates</td>
+</tr>
+<tr>
+<td><strong>ADDITION</strong></td>
+<td>A schema change compatible with <em>all</em> historical data (e.g. adding a new optional slot, adding a new class)</td>
+<td>No data migration needed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="examples-of-each-level">Examples of each level</h3>
 <ul>
-<li>MODEL when you make a breaking schema change which will prevent interaction with any historical data</li>
-<li>REVISION when you make a schema change which may prevent interaction with some historical data</li>
-<li>ADDITION when you make a schema change that is compatible with all historical data</li>
+<li><strong>ADDITION</strong> (0.1.0 → 0.1.1): Adding an optional <code>comment</code> slot to <code>DataGeneratingActivity</code></li>
+<li><strong>REVISION</strong> (0.1.x → 0.2.0): Making <code>rdf_type</code> on <code>DataGeneratingActivity</code> mandatory (previously recommended)</li>
+<li><strong>MODEL</strong> (0.x.y → 1.0.0): Restructuring the <code>QuantitativeAttribute</code> to use a different ontology alignment</li>
 </ul>
-<p>The versions are tagged in git (for example "v1.2.3").
-Based on the tags we also create GitHub releases to provide easy access to all versions and to document the changes between versions.</p>
+<p>Versions are tagged in git (e.g. <code>v1.2.3</code>) and published as <a href="https://github.com/nfdi-de/chem-dcat-ap/releases">GitHub releases</a> with changelogs.</p>
+<h2 id="relationship-to-dcat-ap-versions">Relationship to DCAT-AP+ versions</h2>
+<p>ChemDCAT-AP imports DCAT-AP+, which in turn tracks <a href="https://github.com/SEMICeu/DCAT-AP/releases">DCAT-AP</a>. Changes in either upstream schema propagate to ChemDCAT-AP, but not automatically.</p>
+<p>ChemDCAT-AP imports <strong>a specific DCAT-AP+ version</strong> rather than the latest release. This ensures that a tested, production-stable combination of schemas is used. The version is part of the prefix <code>dp</code> in the schema files. When a new DCAT-AP+ release is available, a pull request that changes this version is opened automatically. The ChemDCAT-AP maintainers evaluate its impact and merge it once the full test suite passes.</p>
+<p>The version impact on ChemDCAT-AP depends on the nature of the change, whether upstream or internal:</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Version impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DCAT-AP+ adds new optional slots or classes</td>
+<td>ADDITION (new capabilities available, no breaking changes)</td>
+</tr>
+<tr>
+<td>DCAT-AP+ changes cardinality, ranges, or <code>slot_uri</code> values</td>
+<td>REVISION or MODEL, depending on whether ChemDCAT-AP's own classes or slots are affected</td>
+</tr>
+<tr>
+<td>Major DCAT-AP+ version change</td>
+<td>Likely MODEL bump</td>
+</tr>
+<tr>
+<td>ChemDCAT-AP adds new classes, slots, or mixins</td>
+<td>ADDITION</td>
+</tr>
+<tr>
+<td>ChemDCAT-AP narrows a range, adds a required constraint, or changes a <code>class_uri</code>/<code>slot_uri</code></td>
+<td>REVISION (if backward-compatible) or MODEL (if breaking)</td>
+</tr>
+<tr>
+<td>ChemDCAT-AP removes or renames a class or slot</td>
+<td>MODEL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="versions-in-prefixes">Versions in prefixes</h2>
+<p>Each published schema file has a prefix of its own, and each of these prefixes contains the version:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">prefixes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">dp</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/v1.1.0/</span>
+<span class="w">  </span><span class="nt">dp-chem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v1.2.3/</span>
+<span class="w">  </span><span class="nt">dp-chem-entity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v1.2.3/</span>
+<span class="w">  </span><span class="nt">dp-chem-react</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/v1.2.3/</span>
+<span class="w">  </span><span class="nt">dp-mat</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/materials/v1.2.3/</span>
+</code></pre></div>
+<p>The definition of a class, or the cardinality of its slots, can change from one version to the next. Because of the version, such a prefix always stands for the same definitions, both in an import and in the address of a class.</p>
+<ul>
+<li><strong>Addresses that change:</strong> classes and slots without a term from another vocabulary have a new address in each version, for example <code>https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v1.2.3/PolymerMixin</code>. The same applies to the SHACL shapes.</li>
+<li><strong>Addresses that stay:</strong> most classes and slots use terms from other vocabularies, for example <code>CHEBI:33250</code> for <code>Atom</code>. These do not depend on the version.</li>
+</ul>
+<p>The overview of <a href="../../compatibility.html">all published versions</a> shows which DCAT-AP+ version they contain. Versions marked as <em>not fixed</em> were published before this was introduced. They import the latest DCAT-AP+ version, or files that have to be copied.</p>
+<h2 id="importing-chemdcat-ap-in-another-schema">Importing ChemDCAT-AP in another schema</h2>
+<ol>
+<li>Copy the complete <code>prefixes:</code> section of the schema file that you import, for example from <code>https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/v1.2.3/schema/chem_dcat_ap.yaml</code>, and add your own prefix.</li>
+<li>Import by these prefixes. You do not need a copy of any file:</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">imports</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linkml:types</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dp-chem:schema/chem_dcat_ap</span>
+</code></pre></div>
+<p>If you need only a part of ChemDCAT-AP, import one of its other files instead. Each of them contains all that are listed below it:</p>
+<table>
+<thead>
+<tr>
+<th>Import</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dp-chem:schema/chem_dcat_ap</code></td>
+<td>datasets and activities in chemistry</td>
+</tr>
+<tr>
+<td><code>dp-chem-react:schema/chemical_reaction_ap</code></td>
+<td>chemical reactions</td>
+</tr>
+<tr>
+<td><code>dp-chem-entity:schema/chemical_entities_ap</code></td>
+<td>chemical entities, such as substances and atoms</td>
+</tr>
+<tr>
+<td><code>dp-mat:schema/material_entities_ap</code></td>
+<td>materials and samples</td>
+</tr>
+<tr>
+<td><code>dp:schema/dcat_ap_plus</code></td>
+<td>DCAT-AP+</td>
+</tr>
+</tbody>
+</table>
+<p>What to pay attention to:</p>
+<ul>
+<li><strong>Change all versions together.</strong> ChemDCAT-AP contains the DCAT-AP+ version that it was tested with. To switch to another version, copy its prefixes again. Different versions do not fit together, and LinkML refuses them with a message such as <code>Prefix: dp mismatch between ...</code>.</li>
+<li><strong>Run <code>gen-yaml</code> or <code>gen-project</code> first.</strong> They report such a mismatch. <code>gen-shacl</code> and <code>gen-pydantic</code> do not, and silently use the version that your own file declares.</li>
+<li><strong>Copy all prefixes, not only the five above.</strong> LinkML does not reliably take them over from imported files. If one is missing, the result contains <code>dcat:Dataset</code> instead of the complete address, and <code>gen-shacl</code> may not finish (<a href="https://github.com/linkml/linkml/issues/3933">linkml#3933</a>).</li>
+<li><strong>Do not use <code>latest</code> in a prefix.</strong> The file behind it has a version in its own prefix, so the two do not fit together.</li>
+</ul>
+<h2 id="publishing-a-version">Publishing a version</h2>
+<p>For maintainers: a version is published by pushing its tag. The workflow <code>deploy-docs</code> then</p>
+<ol>
+<li>tests the schema files as they are in the repository, where they import each other as local files,</li>
+<li>writes the version into all prefixes, generates the documentation and all other formats from that, and checks that LinkML sees the same model in the published files as in the local ones,</li>
+<li>puts the version online, but hides it in the version menu,</li>
+<li>uses the version by its addresses, as another schema would do it,</li>
+<li>shows it in the version menu, and lets <code>latest</code> point to it if it is the newest one.</li>
+</ol>
+<p>If step 4 fails, the version stays hidden, <code>latest</code> does not change, and an issue explains what to do. Create the GitHub release, which also publishes the Python package, only after the workflow has finished.</p>
+<p>To see the result before, run for example <code>just prepare-website v1.2.3</code>. It writes to <code>docs/</code> and <code>tmp/</code>, to files that Git ignores.</p>
+<p>In the repository itself, only <code>dp</code> contains a version. The prefixes of ChemDCAT-AP get theirs when a version is published. To import another DCAT-AP+ version without waiting for the automatic pull request, run for example <code>just pin dcat-ap-plus v1.2.3</code>. This also adds prefixes that are missing.</p>
+<h2 id="dynamic-versioning-in-development">Dynamic versioning in development</h2>
+<p>During development, the version string in the schema YAML header is managed by <a href="https://github.com/pypa/hatch-vcs"><code>setuptools-scm</code> / <code>hatch-vcs</code></a> via a dynamic versioning plugin. This is why the schema header shows a version like:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"0.1.0rc3.post21.dev0+913fb36"</span>
+</code></pre></div>
+<p>This string is <strong>auto-generated from git tags</strong>. Hence, it should not be edited manually. The components mean:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.1.0rc3</code></td>
+<td>The last git tag (release candidate 3 of version 0.1.0)</td>
+</tr>
+<tr>
+<td><code>.post21</code></td>
+<td>21 commits since that tag</td>
+</tr>
+<tr>
+<td><code>.dev0</code></td>
+<td>Development build</td>
+</tr>
+<tr>
+<td><code>+913fb36</code></td>
+<td>The git commit hash</td>
+</tr>
+</tbody>
+</table>
+<p>On tagged releases, the version simplifies to the clean SchemaVer string (e.g. <code>0.1.0</code>).</p>
 
 
 
@@ -515,10 +870,10 @@ Based on the tags we also create GitHub releases to provide easy access to all v
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

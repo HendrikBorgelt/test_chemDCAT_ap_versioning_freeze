@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../../images/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.618322db.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -353,33 +353,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../compatibility/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compatibility
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../../about/" class="md-nav__link">
         
   
@@ -420,64 +393,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#todos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TODOs
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#identifier-and-mapping-information" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Identifier and Mapping Information
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Identifier and Mapping Information">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#schema-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Schema Source
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#linkml-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LinkML Source
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -498,18 +413,59 @@
 
 <h1 id="enum-qudtquantitykindenum">Enum: QUDTQuantityKindEnum</h1>
 <p><em>Possible kinds of quantifiable attribute types provided as QUDT QualityKind instances.</em></p>
-<p>URI: <a href="https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/enum/QUDTQuantityKindEnum">chemdcatap:enum/QUDTQuantityKindEnum</a></p>
-<p><em>This is a dynamic enum</em></p>
-<h2 id="todos">TODOs</h2>
-<ul>
-<li>Dynamic enums (https://linkml.io/linkml/schemas/enums.html#dynamic-enums) should be used to constrain the range of the type slot instead of using the default DefinedTerm as range. This will be done in profiles of this schema where we define Activity subclasses, e.g. NMRSpectroscopy. seeAlso: https://github.com/linkml/linkml-model/blob/main/tests/input/examples/schema_definition-enum_bindings-1.yaml</li>
-</ul>
-<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
-<h3 id="schema-source">Schema Source</h3>
-<ul>
-<li>from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</li>
-</ul>
-<h2 id="linkml-source">LinkML Source</h2>
+<div data-search-exclude markdown="1">
+
+URI: [dp-chem:enum/QUDTQuantityKindEnum](https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/enum/QUDTQuantityKindEnum)
+## Enumeration Source
+**Reachable From:**
+- **Source:** NONE
+- **Nodes:** qudt:QuantityKind
+- **Via:** rdf:type
+
+
+
+
+_This is a dynamic enum_
+
+
+
+
+
+
+
+
+## In Subsets
+
+
+* [domain_agnostic_core](../subsets/domain_agnostic_core.md)
+
+
+
+
+## TODOs
+
+* Dynamic enums (https://linkml.io/linkml/schemas/enums.html#dynamic-enums) should be used to constrain the range of the type slot instead of using the default DefinedTerm as range. This will be done in profiles of this schema where we define Activity subclasses, e.g. NMRSpectroscopy. seeAlso: https://github.com/linkml/linkml-model/blob/main/tests/input/examples/schema_definition-enum_bindings-1.yaml
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
+
+
+
+
+
+
+## LinkML Source
+
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">QUDTQuantityKindEnum</span>
 <span class="nt">implements</span><span class="p">:</span>
@@ -517,10 +473,10 @@
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Possible kinds of quantifiable attribute types provided as QUDT QualityKind</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">instances.</span>
 <span class="nt">todos</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">&#39;Dynamic</span><span class="nv"> </span><span class="s">enums</span><span class="nv"> </span><span class="s">(https://linkml.io/linkml/schemas/enums.html#dynamic-enums)</span><span class="nv"> </span><span class="s">should</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'Dynamic</span><span class="nv"> </span><span class="s">enums</span><span class="nv"> </span><span class="s">(https://linkml.io/linkml/schemas/enums.html#dynamic-enums)</span><span class="nv"> </span><span class="s">should</span>
 <span class="w">  </span><span class="s">be</span><span class="nv"> </span><span class="s">used</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">constrain</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">range</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">type</span><span class="nv"> </span><span class="s">slot</span><span class="nv"> </span><span class="s">instead</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">using</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">default</span><span class="nv"> </span><span class="s">DefinedTerm</span>
 <span class="w">  </span><span class="s">as</span><span class="nv"> </span><span class="s">range.</span><span class="nv"> </span><span class="s">This</span><span class="nv"> </span><span class="s">will</span><span class="nv"> </span><span class="s">be</span><span class="nv"> </span><span class="s">done</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">profiles</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">this</span><span class="nv"> </span><span class="s">schema</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">we</span><span class="nv"> </span><span class="s">define</span><span class="nv"> </span><span class="s">Activity</span>
-<span class="w">  </span><span class="s">subclasses,</span><span class="nv"> </span><span class="s">e.g.</span><span class="nv"> </span><span class="s">NMRSpectroscopy.</span><span class="nv"> </span><span class="s">seeAlso:</span><span class="nv"> </span><span class="s">https://github.com/linkml/linkml-model/blob/main/tests/input/examples/schema_definition-enum_bindings-1.yaml&#39;</span>
+<span class="w">  </span><span class="s">subclasses,</span><span class="nv"> </span><span class="s">e.g.</span><span class="nv"> </span><span class="s">NMRSpectroscopy.</span><span class="nv"> </span><span class="s">seeAlso:</span><span class="nv"> </span><span class="s">https://github.com/linkml/linkml-model/blob/main/tests/input/examples/schema_definition-enum_bindings-1.yaml'</span>
 <span class="nt">in_subset</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">domain_agnostic_core</span>
 <span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</span>
@@ -535,11 +491,16 @@
 </code></pre></div>
 </details>
 
+</div>
 
 
 
 
 
+
+
+  
+  
 
 
 
@@ -587,10 +548,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.e71a0d61.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

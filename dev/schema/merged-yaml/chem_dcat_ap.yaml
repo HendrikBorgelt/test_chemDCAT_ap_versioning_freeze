@@ -9,20 +9,23 @@ see_also:
 - https://github.com/HendrikBorgelt/DCAT-ap_as_LinkML_template/blob/main/src/dcatlinkml/schema/dcatlinkml.yaml
 - https://gitlab.com/opensourcelab/scientificdata/scidats/-/blob/feature/linkml-schemata/schemata/metadata_model_scidats_dcat_ap.yaml?ref_type=heads
 id: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-version: 0.4.5.post4.dev0+799b4fc
+version: 0.4.5.post43.dev0+4a3f143
 imports:
 - linkml:types
-- dcatapplus:schema/dcat_ap_plus
+- dp:schema/dcat_ap_plus
 - chemical_entities_ap
 - chemical_reaction_ap
 - material_entities_ap
 license: CC-BY 4.0
 prefixes:
-  chemdcatap:
-    prefix_prefix: chemdcatap
-    prefix_reference: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/
-  dcatapplus:
-    prefix_prefix: dcatapplus
+  dp-chem:
+    prefix_prefix: dp-chem
+    prefix_reference: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
+  dcatap_plus:
+    prefix_prefix: dcatap_plus
+    prefix_reference: https://w3id.org/nfdi-de/dcat-ap-plus/
+  dp:
+    prefix_prefix: dp
     prefix_reference: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/
   linkml:
     prefix_prefix: linkml
@@ -105,9 +108,6 @@ prefixes:
   MOP:
     prefix_prefix: MOP
     prefix_reference: http://purl.obolibrary.org/obo/MOP_
-  ex:
-    prefix_prefix: ex
-    prefix_reference: http://example.org/
   NCIT:
     prefix_prefix: NCIT
     prefix_reference: http://purl.obolibrary.org/obo/NCIT_
@@ -120,20 +120,20 @@ prefixes:
   NMR:
     prefix_prefix: NMR
     prefix_reference: 'http://nmrML.org/nmrCV#NMR:'
-  AFE:
-    prefix_prefix: AFE
+  allotrope.equipment:
+    prefix_prefix: allotrope.equipment
     prefix_reference: http://purl.allotrope.org/ontologies/equipment#AFE_
-  AFRL:
-    prefix_prefix: AFRL
+  allotrope.role:
+    prefix_prefix: allotrope.role
     prefix_reference: http://purl.allotrope.org/ontologies/role#AFRL_
-  AFP:
-    prefix_prefix: AFP
+  allotrope.process:
+    prefix_prefix: allotrope.process
     prefix_reference: http://purl.allotrope.org/ontologies/process#AFP_
-  AFR:
-    prefix_prefix: AFR
+  allotrope.result:
+    prefix_prefix: allotrope.result
     prefix_reference: http://purl.allotrope.org/ontologies/result#AFR_
-  VOC4CAT:
-    prefix_prefix: VOC4CAT
+  voc4cat:
+    prefix_prefix: voc4cat
     prefix_reference: https://w3id.org/nfdi4cat/voc4cat_
   PROCO:
     prefix_prefix: PROCO
@@ -147,7 +147,37 @@ prefixes:
   ENVO:
     prefix_prefix: ENVO
     prefix_reference: http://purl.obolibrary.org/obo/ENVO_
-default_prefix: chemdcatap
+  spdx:
+    prefix_prefix: spdx
+    prefix_reference: http://spdx.org/rdf/terms#
+  odrl:
+    prefix_prefix: odrl
+    prefix_reference: http://www.w3.org/ns/odrl/2/
+  eli:
+    prefix_prefix: eli
+    prefix_reference: http://data.europa.eu/eli/ontology#
+  locn:
+    prefix_prefix: locn
+    prefix_reference: http://www.w3.org/ns/locn#
+  xsd:
+    prefix_prefix: xsd
+    prefix_reference: http://www.w3.org/2001/XMLSchema#
+  dcatap:
+    prefix_prefix: dcatap
+    prefix_reference: http://data.europa.eu/r5r/
+  iana:
+    prefix_prefix: iana
+    prefix_reference: https://www.iana.org/assignments/
+  epos:
+    prefix_prefix: epos
+    prefix_reference: https://www.epos-eu.org/epos-dcat-ap#
+  dcatapplus:
+    prefix_prefix: dcatapplus
+    prefix_reference: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/
+  shex:
+    prefix_prefix: shex
+    prefix_reference: http://www.w3.org/ns/shex#
+default_prefix: dp-chem
 default_range: string
 subsets:
   domain_agnostic_core:
@@ -163,8 +193,8 @@ types:
     description: A character string
     notes:
     - In RDF serializations, a slot with range of string is treated as a literal or
-      type xsd:string.   If you are authoring schemas in LinkML YAML, the type is
-      referenced with the lower case "string".
+      type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced
+      with the lower case "string".
     from_schema: https://w3id.org/linkml/types
     imported_from: linkml:types
     exact_mappings:
@@ -600,12 +630,6 @@ enums:
         description: A state of matter in which molecules are closely packed and cannot
           move past each other.
         meaning: PATO:0001736
-      CRYSTAL:
-        text: CRYSTAL
-        description: A solid state of matter whose constituents (such as atoms, molecules,
-          or ions) are arranged in a highly ordered microscopic structure, forming
-          a crystal lattice that extends in all directions.
-        meaning: PATO:0002066
       LIQUID:
         text: LIQUID
         description: A state of matter with a definite volume but no fixed shape.
@@ -616,6 +640,11 @@ enums:
         text: GASEOUS
         description: A state of matter with neither fixed volume nor fixed shape.
         meaning: PATO:0001737
+      PLASMA:
+        text: PLASMA
+        description: A state of matter in which a gas becomes ionized and conducts
+          electricity, often found in high-energy environments such as stars or lightning.
+        meaning: PATO:0015012
 slots:
   access_URL:
     name: access_URL
@@ -2092,7 +2121,7 @@ slots:
     mappings:
     - BFO:0000051
     close_mappings:
-    - AFX:0000940
+    - allotrope.property:0000940
     is_a: has_part
     slot_uri: BFO:0000051
     owner: ChemicalSubstanceMixin
@@ -2614,9 +2643,7 @@ slots:
     range: DefinedTerm
     bindings:
     - range: QUDTQuantityKindEnum
-      obligation_level:
-        text: RECOMMENDED
-        description: The metadata element is recommended to be present in the model
+      obligation_level: &id001 RECOMMENDED
       binds_value_of: id
       description: Binds the type of a quantifiable attribute to a QUDT Quantity Kind
         instance from the QUDT Quantity Kind vocabulary.
@@ -2634,9 +2661,7 @@ slots:
     range: DefinedTerm
     bindings:
     - range: QUDTUnitEnum
-      obligation_level:
-        text: RECOMMENDED
-        description: The metadata element is recommended to be present in the model
+      obligation_level: &id002 RECOMMENDED
       binds_value_of: id
       description: Restricts the allowable defined terms to the QUDT Unit vocabulary.
     recommended: true
@@ -6471,7 +6496,7 @@ slots:
 classes:
   SubstanceSampleCharacterizationDataset:
     name: SubstanceSampleCharacterizationDataset
-    definition_uri: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/SubstanceSampleCharacterizationDataset
+    definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/SubstanceSampleCharacterizationDataset
     description: A Dataset about a SubstanceSample that was produced by a SubstanceSampleCharacterization
       activity. This is a coarse-grained convenience shape that conflates measurement
       and analysis into a single data-generating activity. Domain-specific sub-profiles
@@ -6479,7 +6504,7 @@ classes:
       should define their own Dataset subclasses, potentially using the DCAT-AP+ DataAnalysis/AnalysisDataset
       chain instead of reusing this class.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    mappings:
+    exact_mappings:
     - dcat:Dataset
     is_a: Dataset
     slots:
@@ -6539,7 +6564,7 @@ classes:
     class_uri: dcat:Dataset
   ReactionMonitoringDataset:
     name: ReactionMonitoringDataset
-    definition_uri: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/ReactionMonitoringDataset
+    definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/ReactionMonitoringDataset
     description: A Dataset about a ChemicalReaction that was produced by a ReactionMonitoring
       activity. This is a coarse-grained convenience shape that conflates experimental
       documentation and analysis into a single data-generating activity. Domain-specific
@@ -6547,7 +6572,7 @@ classes:
       evaluation should define their own Dataset subclasses, potentially using the
       DCAT-AP+ DataAnalysis/AnalysisDataset chain instead of reusing this class.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    mappings:
+    exact_mappings:
     - dcat:Dataset
     is_a: Dataset
     slots:
@@ -6605,7 +6630,7 @@ classes:
     class_uri: dcat:Dataset
   SubstanceSampleCharacterization:
     name: SubstanceSampleCharacterization
-    definition_uri: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/SubstanceSampleCharacterization
+    definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/SubstanceSampleCharacterization
     description: A DataGeneratingActivity that produces data about a SubstanceSample,
       such as a spectroscopic measurement, a physical property determination, or a
       combined measurement-and-analysis workflow. This is a coarse-grained convenience
@@ -6614,7 +6639,7 @@ classes:
       should define their own DataGeneratingActivity subclasses and use the DCAT-AP+
       DataAnalysis chain to separate raw measurement from derived results.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    mappings:
+    exact_mappings:
     - prov:Activity
     broad_mappings:
     - OBI:0000070
@@ -6648,7 +6673,7 @@ classes:
     class_uri: prov:Activity
   ReactionMonitoring:
     name: ReactionMonitoring
-    definition_uri: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/ReactionMonitoring
+    definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/ReactionMonitoring
     description: A DataGeneratingActivity that produces data about a ChemicalReaction,
       such as reaction monitoring, experimental documentation, or a combined recording-and-evaluation
       workflow. This is a coarse-grained convenience shape that does not distinguish
@@ -6657,7 +6682,7 @@ classes:
       subclasses and use the DCAT-AP+ DataAnalysis chain to separate raw data from
       derived results.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    mappings:
+    exact_mappings:
     - prov:Activity
     is_a: DataGeneratingActivity
     slots:
@@ -6689,11 +6714,11 @@ classes:
     class_uri: prov:Activity
   Laboratory:
     name: Laboratory
-    definition_uri: https://HendrikBorgelt.github.io/test_chemDCAT_ap_versioning_freeze/Laboratory
+    definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/Laboratory
     description: A facility that provides controlled conditions in which scientific
       or technological research, experiments, and measurement may be performed.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-    mappings:
+    exact_mappings:
     - ENVO:01001405
     is_a: Surrounding
     slots:
@@ -6712,7 +6737,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Activity
     mixins:
     - ClassifierMixin
@@ -6800,7 +6825,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Agent
     description: See [DCAT-AP specs:Agent](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Agent)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - foaf:Agent
     slots:
     - Agent_name
@@ -6831,7 +6856,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Agent
     mixins:
     - ClassifierMixin
@@ -6882,7 +6907,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Dataset
     is_a: Dataset
     slots:
@@ -6939,7 +6964,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Entity
     is_a: EvaluatedEntity
     slots:
@@ -6968,7 +6993,7 @@ classes:
     description: This abstract class is needed to create the union of Dataset, DatasetSeries,
       Catalogue and DataService for the range of the slot [primary_topic](https://nfdi-de.github.io/chem-dcat-ap/elements/primary_topic/).
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - linkml:Any
     slots:
     - title
@@ -6979,7 +7004,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Attribution
     description: See [DCAT-AP specs:Attribution](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Attribution)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Attribution
     is_a: SupportiveEntity
     slots:
@@ -6991,7 +7016,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Catalogue
     description: See [DCAT-AP specs:Catalogue](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Catalogue)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Catalog
     slots:
     - Catalogue_applicable_legislation
@@ -7182,7 +7207,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/CatalogueRecord
     description: See [DCAT-AP specs:CatalogueRecord](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#CatalogueRecord)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:CatalogRecord
     slots:
     - CatalogueRecord_application_profile
@@ -7289,7 +7314,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Checksum
     description: See [DCAT-AP specs:Checksum](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Checksum)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - spdx:Checksum
     slots:
     - Checksum_algorithm
@@ -7318,7 +7343,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/ChecksumAlgorithm
     description: See [DCAT-AP specs:ChecksumAlgorithm](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#ChecksumAlgorithm)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - spdx:ChecksumAlgorithm
     is_a: SupportiveEntity
     slots:
@@ -7349,7 +7374,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Concept
     description: See [DCAT-AP specs:Concept](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Concept)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - skos:Concept
     is_a: SupportiveEntity
     slots:
@@ -7371,7 +7396,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/ConceptScheme
     description: See [DCAT-AP specs:ConceptScheme](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#ConceptScheme)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - skos:ConceptScheme
     is_a: SupportiveEntity
     slots:
@@ -7394,9 +7419,8 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
-    - prov:Activity
     exact_mappings:
+    - prov:Activity
     - OBI:0200000
     close_mappings:
     - NCIT:C25391
@@ -7436,7 +7460,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Activity
     is_a: Activity
     slots:
@@ -7464,7 +7488,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/DataService
     description: See [DCAT-AP specs:DataService](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#DataService)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:DataService
     slots:
     - DataService_access_rights
@@ -7634,7 +7658,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Dataset
     slots:
     - Dataset_access_rights
@@ -7986,7 +8010,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/DatasetSeries
     description: See [DCAT-AP specs:DatasetSeries](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#DatasetSeries)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:DatasetSeries
     slots:
     - DatasetSeries_applicable_legislation
@@ -8095,7 +8119,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - schema:DefinedTerm
     slots:
     - id
@@ -8122,9 +8146,8 @@ classes:
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
     aliases:
     - hardware instrument
-    mappings:
-    - prov:Agent
     exact_mappings:
+    - prov:Agent
     - epos:Equipment
     - OBI:0000968
     - http://purl.obolibrary.org/obo/NCIT_C62103
@@ -8163,7 +8186,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Distribution
     description: See [DCAT-AP specs:Distribution](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Distribution)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Distribution
     slots:
     - Distribution_access_URL
@@ -8402,7 +8425,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Document
     description: See [DCAT-AP specs:Document](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Document)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - foaf:Document
     is_a: SupportiveEntity
     slots:
@@ -8418,7 +8441,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Entity
     mixins:
     - ClassifierMixin
@@ -8469,7 +8492,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Activity
     is_a: Activity
     slots:
@@ -8503,7 +8526,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Entity
     is_a: Entity
     slots:
@@ -8544,7 +8567,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Frequency
     description: See [DCAT-AP specs:Frequency](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Frequency)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:Frequency
     is_a: SupportiveEntity
     slots:
@@ -8556,7 +8579,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Geometry
     description: See [DCAT-AP specs:Geometry](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Geometry)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - locn:Geometry
     is_a: SupportiveEntity
     slots:
@@ -8568,7 +8591,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Identifier
     description: See [DCAT-AP specs:Identifier](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Identifier)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - adms:Identifier
     is_a: SupportiveEntity
     slots:
@@ -8591,7 +8614,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Kind
     description: See [DCAT-AP specs:Kind](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Kind)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - vcard:Kind
     class_uri: vcard:Kind
   LegalResource:
@@ -8599,7 +8622,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/LegalResource
     description: See [DCAT-AP specs:LegalResource](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#LegalResource)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - eli:LegalResource
     is_a: SupportiveEntity
     slots:
@@ -8612,7 +8635,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/LicenseDocument
     description: See [DCAT-AP specs:LicenseDocument](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#LicenseDocument)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:LicenseDocument
     is_a: SupportiveEntity
     slots:
@@ -8637,7 +8660,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/LinguisticSystem
     description: See [DCAT-AP specs:LinguisticSystem](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#LinguisticSystem)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:LinguisticSystem
     is_a: SupportiveEntity
     slots:
@@ -8649,7 +8672,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Location
     description: See [DCAT-AP specs:Location](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Location)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:Location
     slots:
     - Location_bbox
@@ -8688,7 +8711,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/MediaType
     description: See [DCAT-AP specs:MediaType](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#MediaType)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:MediaType
     is_a: SupportiveEntity
     slots:
@@ -8700,7 +8723,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/MediaTypeOrExtent
     description: See [DCAT-AP specs:MediaTypeOrExtent](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#MediaTypeOrExtent)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:MediaTypeOrExtent
     is_a: SupportiveEntity
     slots:
@@ -8712,7 +8735,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/PeriodOfTime
     description: See [DCAT-AP specs:PeriodOfTime](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#PeriodOfTime)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:PeriodOfTime
     is_a: SupportiveEntity
     slots:
@@ -8775,7 +8798,7 @@ classes:
     - Plan Specification
     - Method
     - Procedure
-    mappings:
+    exact_mappings:
     - prov:Plan
     mixins:
     - ClassifierMixin
@@ -8790,7 +8813,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Policy
     description: See [DCAT-AP specs:Policy](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Policy)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - odrl:Policy
     is_a: SupportiveEntity
     slots:
@@ -8802,7 +8825,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/ProvenanceStatement
     description: See [DCAT-AP specs:ProvenanceStatement](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#ProvenanceStatement)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:ProvenanceStatement
     is_a: SupportiveEntity
     slots:
@@ -8817,7 +8840,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Entity
     mixins:
     - ClassifierMixin
@@ -8841,7 +8864,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     mixins:
     - ClassifierMixin
@@ -8868,10 +8891,7 @@ classes:
         range: DefinedTerm
         bindings:
         - range: QUDTQuantityKindEnum
-          obligation_level:
-            text: RECOMMENDED
-            description: The metadata element is recommended to be present in the
-              model
+          obligation_level: *id001
           binds_value_of: id
           description: Binds the type of a quantifiable attribute to a QUDT Quantity
             Kind instance from the QUDT Quantity Kind vocabulary.
@@ -8882,10 +8902,7 @@ classes:
         range: DefinedTerm
         bindings:
         - range: QUDTUnitEnum
-          obligation_level:
-            text: RECOMMENDED
-            description: The metadata element is recommended to be present in the
-              model
+          obligation_level: *id002
           binds_value_of: id
           description: Restricts the allowable defined terms to the QUDT Unit vocabulary.
         recommended: true
@@ -8895,7 +8912,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Relationship
     description: See [DCAT-AP specs:Relationship](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Relationship)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Relationship
     slots:
     - Relationship_had_role
@@ -8924,7 +8941,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Resource
     description: See [DCAT-AP specs:Resource](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Resource)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - rdfs:Resource
     is_a: SupportiveEntity
     slots:
@@ -8937,7 +8954,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/RightsStatement
     description: See [DCAT-AP specs:RightsStatement](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#RightsStatement)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:RightsStatement
     is_a: SupportiveEntity
     slots:
@@ -8949,7 +8966,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Role
     description: See [DCAT-AP specs:Role](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Role)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcat:Role
     is_a: SupportiveEntity
     slots:
@@ -8964,9 +8981,8 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
-    - prov:SoftwareAgent
     exact_mappings:
+    - prov:SoftwareAgent
     - schema:SoftwareApplication
     is_a: AgenticEntity
     slots:
@@ -9001,7 +9017,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/Standard
     description: See [DCAT-AP specs:Standard](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#Standard)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - dcterms:Standard
     is_a: SupportiveEntity
     slots:
@@ -9027,7 +9043,7 @@ classes:
     in_subset:
     - domain_agnostic_core
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - prov:Location
     mixins:
     - ClassifierMixin
@@ -9042,7 +9058,7 @@ classes:
     definition_uri: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/TimeInstant
     description: See [DCAT-AP specs:TimeInstant](https://semiceu.github.io/DCAT-AP/releases/3.0.0/#TimeInstant)
     from_schema: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/
-    mappings:
+    exact_mappings:
     - time:Instant
     is_a: SupportiveEntity
     slots:
@@ -9057,7 +9073,7 @@ classes:
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
     aliases:
     - analyte
-    mappings:
+    exact_mappings:
     - SIO:001378
     is_a: MaterialSample
     mixins:
@@ -9095,7 +9111,7 @@ classes:
     - Find a better mapping, as it is currently mapped to same ontology class as its
       parent.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - SIO:001378
     is_a: SubstanceSample
     mixins:
@@ -9134,7 +9150,7 @@ classes:
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
     aliases:
     - molecular entity
-    mappings:
+    exact_mappings:
     - CHEBI:23367
     is_a: Entity
     slots:
@@ -9170,7 +9186,7 @@ classes:
     description: An Entity constituting the smallest component of a chemical element
       having the chemical properties of the element.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEBI:33250
     is_a: Entity
     slots:
@@ -9197,8 +9213,8 @@ classes:
     description: A Mass (physical quality) that quantifies the mass of a homogeneous
       ChemicalSubstance containing 6.02 x 10^23 atoms or molecules.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
-    - AFR:0002409
+    exact_mappings:
+    - allotrope.result:0002409
     close_mappings:
     - PATO:0001681
     is_a: Mass
@@ -9210,20 +9226,19 @@ classes:
     - quantitativeAttribute__unit
     - ClassifierMixin_type
     - rdf_type
-    class_uri: AFR:0002409
+    class_uri: allotrope.result:0002409
   Concentration:
     name: Concentration
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/Concentration
     description: A QuantitativeAttribute of a ChemicalSubstance that represents the
       amount of a constituent divided by the volume of the mixture.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
-    - CHMO:0002820
     exact_mappings:
-    - EDAM:2140
+    - CHMO:0002820
+    - edam.data:2140
     - NCIT:C41185
-    - VOC4CAT:0007244
-    - AFR:0002036
+    - voc4cat:0007244
+    - allotrope.result:0002036
     close_mappings:
     - PATO:0000033
     narrow_mappings:
@@ -9245,7 +9260,7 @@ classes:
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
     aliases:
     - SubstanceAmount
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     close_mappings:
     - PATO:0000070
@@ -9263,11 +9278,10 @@ classes:
     name: PHValue
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/PHValue
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
-    - SIO:001089
     exact_mappings:
+    - SIO:001089
     - NCIT:C45997
-    - AFR:0001142
+    - allotrope.result:0001142
     close_mappings:
     - PATO:0001842
     is_a: QuantitativeAttribute
@@ -9284,7 +9298,7 @@ classes:
     name: InChIKey
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/InChIKey
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEMINF:000059
     is_a: QualitativeAttribute
     slots:
@@ -9299,7 +9313,7 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/InChi
     description: A structure descriptor which conforms to the InChI format specification.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEMINF:000113
     is_a: QualitativeAttribute
     slots:
@@ -9316,7 +9330,7 @@ classes:
       by its chemical symbol and indicates the number of atoms of each element found
       in each discrete molecule of that compound.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEMINF:000042
     is_a: QualitativeAttribute
     slots:
@@ -9333,7 +9347,7 @@ classes:
       recommendations for chemical nomenclature set out by the International Union
       of Pure and Applied Chemistry (IUPAC).
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEMINF:000107
     is_a: QualitativeAttribute
     slots:
@@ -9349,7 +9363,7 @@ classes:
     description: A structure descriptor that denotes a molecular structure as a graph
       and conforms to the SMILES format specification.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/
-    mappings:
+    exact_mappings:
     - CHEMINF:000018
     is_a: QualitativeAttribute
     slots:
@@ -9382,7 +9396,7 @@ classes:
     - has_ph_value
     - composed_of
     - has_amount
-    class_uri: chemical_entities_ap:ChemicalSubstanceMixin
+    class_uri: dp-chem-entity:ChemicalSubstanceMixin
   PolymerMixin:
     name: PolymerMixin
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/PolymerMixin
@@ -9405,19 +9419,18 @@ classes:
     - has_ph_value
     - composed_of
     - has_amount
-    class_uri: chemical_entities_ap:PolymerMixin
+    class_uri: dp-chem-entity:PolymerMixin
   ChemicalReaction:
     name: ChemicalReaction
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/ChemicalReaction
     description: A process that leads to the transformation of one set of chemical
       substances to another and that is the subject matter of a DataGeneratingActivity.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - SIO:010345
     exact_mappings:
+    - SIO:010345
     - MOP:0000543
     - REX:0000002
-    - AFP:0003711
+    - allotrope.process:0003711
     narrow_mappings:
     - RXNO:0000329
     is_a: EvaluatedActivity
@@ -9471,7 +9484,7 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/StartingMaterial
     description: A ChemicalSubstance with that has a starting material role in a synthesis.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
+    exact_mappings:
     - PROCO:0000029
     is_a: MaterialEntity
     mixins:
@@ -9508,10 +9521,9 @@ classes:
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
     aliases:
     - solvent
-    mappings:
-    - SIO:010417
     exact_mappings:
-    - VOC4CAT:0007246
+    - SIO:010417
+    - voc4cat:0007246
     - NCIT:C45790
     is_a: AgenticEntity
     mixins:
@@ -9545,11 +9557,10 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/Reagent
     description: A ChemicalSubstance that is consumed or transformed in a ChemicalReaction.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - SIO:010411
     exact_mappings:
+    - SIO:010411
     - NCIT:C802
-    - VOC4CAT:0000101
+    - voc4cat:0000101
     close_mappings:
     - OBI:0001879
     - PROCO:0000029
@@ -9585,10 +9596,9 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/ChemicalProduct
     description: A chemical substance that is produced by a ChemicalReaction.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - NCIT:C48810
     exact_mappings:
-    - VOC4CAT:0000194
+    - NCIT:C48810
+    - voc4cat:0000194
     close_mappings:
     - ENVO:2000000
     is_a: MaterialEntity
@@ -9623,10 +9633,9 @@ classes:
     description: A ChemicalSubstance or MaterialEntity that initiates or accelerates
       a ChemicalReaction without itself being affected.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - SIO:010344
     exact_mappings:
-    - VOC4CAT:0000194
+    - SIO:010344
+    - voc4cat:0000194
     - NCIT:C48810
     close_mappings:
     - CHEBI:35223
@@ -9663,10 +9672,9 @@ classes:
     description: A reactor is a container for controlling a biological or chemical
       reaction or process.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - AFE:0000153
     exact_mappings:
-    - VOC4CAT:0007017
+    - allotrope.equipment:0000153
+    - voc4cat:0007017
     is_a: Device
     mixins:
     - MaterialisticMixin
@@ -9688,7 +9696,7 @@ classes:
     - has_volume
     - has_density
     - has_pressure
-    class_uri: AFE:0000153
+    class_uri: allotrope.equipment:0000153
   Yield:
     name: Yield
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/Yield
@@ -9697,10 +9705,9 @@ classes:
       A fully reacts to B without side-reactions, the yield of product B is 1 (or
       100 %).
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
-    - CHMO:0002855
     exact_mappings:
-    - VOC4CAT:0005005
+    - CHMO:0002855
+    - voc4cat:0005005
     is_a: QuantitativeAttribute
     slots:
     - title
@@ -9717,7 +9724,7 @@ classes:
     description: A dimensionless ratio that quantifies the stoichiometric proportion
       of a chemical substance relative to a reference substance in a chemical reaction.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     is_a: QuantitativeAttribute
     slots:
@@ -9735,7 +9742,7 @@ classes:
     description: A dimensionless ratio that quantifies the stoichiometric proportion
       of a chemical substance relative to a reference substance in a chemical reaction.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/reaction/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     is_a: QuantitativeAttribute
     slots:
@@ -9764,14 +9771,14 @@ classes:
     - has_volume
     - has_density
     - has_pressure
-    class_uri: material_entities_ap:MaterialisticMixin
+    class_uri: dp-mat:MaterialisticMixin
   MaterialEntity:
     name: MaterialEntity
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/materials/MaterialEntity
     description: A material is an Entity that has some portion of matter as proper
       part.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - BFO:0000040
     is_a: Entity
     mixins:
@@ -9810,11 +9817,10 @@ classes:
     description: A Sample that was derived from a previous MaterialSample or some
       other kind of MaterialEntity.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
-    - OBI:0000747
     exact_mappings:
+    - OBI:0000747
     - SIO:001050
-    - VOC4CAT:0005056
+    - voc4cat:0005056
     is_a: EvaluatedEntity
     mixins:
     - MaterialisticMixin
@@ -9850,7 +9856,7 @@ classes:
     description: A physical quantity that quantitatively expresses the attribute of
       hotness or coldness.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     close_mappings:
     - PATO:0000146
@@ -9869,7 +9875,7 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/materials/Mass
     description: The strength of a body's gravitational attraction to other bodies.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     close_mappings:
     - PATO:0000125
@@ -9888,7 +9894,7 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/materials/Volume
     description: A measure of regions in three-dimensional space.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     close_mappings:
     - PATO:0000918
@@ -9907,7 +9913,7 @@ classes:
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/materials/Density
     description: A measure of the mass per unit volume of a substance.
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - SIO:001406
     close_mappings:
     - PATO:0001019
@@ -9925,7 +9931,7 @@ classes:
     name: Pressure
     definition_uri: https://w3id.org/nfdi-de/dcat-ap-plus/materials/Pressure
     from_schema: https://w3id.org/nfdi-de/dcat-ap-plus/materials/
-    mappings:
+    exact_mappings:
     - qudt:Quantity
     close_mappings:
     - PATO:0001025
@@ -9939,9 +9945,8 @@ classes:
     - ClassifierMixin_type
     - rdf_type
     class_uri: qudt:Quantity
-metamodel_version: 1.7.0
+metamodel_version: 1.12.0
 source_file: chem_dcat_ap.yaml
-source_file_date: '2026-04-17T07:33:39'
-source_file_size: 7636
-generation_date: '2026-04-17T07:33:48'
+source_file_date: '2026-12-31T11:32:11'
+source_file_size: 8350
 
