@@ -197,6 +197,110 @@
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
 <nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#class-properties">
+<span class="md-ellipsis">
+      
+        Class Properties
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#slots">
+<span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mixin-usage">
+<span class="md-ellipsis">
+      
+        Mixin Usage
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#identifier-and-mapping-information">
+<span class="md-ellipsis">
+      
+        Identifier and Mapping Information
+      
+    </span>
+</a>
+<nav aria-label="Identifier and Mapping Information" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#schema-source">
+<span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mappings">
+<span class="md-ellipsis">
+      
+        Mappings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#linkml-source">
+<span class="md-ellipsis">
+      
+        LinkML Source
+      
+    </span>
+</a>
+<nav aria-label="LinkML Source" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#direct">
+<span class="md-ellipsis">
+      
+        Direct
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#induced">
+<span class="md-ellipsis">
+      
+        Induced
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
 </nav>
 </div>
 </div>
@@ -205,18 +309,11 @@
 <article class="md-content__inner md-typeset">
 <h1 id="class-materialisticmixin">Class: MaterialisticMixin</h1>
 <p><em>A LinkML mixin used to pass down properties common to all material entities. It is needed for example to have MaterialSample have the same properties as MaterialEntity, although it is defined as a subclass of EvaluatedEntity.</em></p>
-<div data-search-exclude="" markdown="1">
-
-
-* __NOTE__: this is an abstract class and should not be instantiated directly
-
-
-URI: [dp-chem:class/MaterialisticMixin](https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/class/MaterialisticMixin)
-
-
-
-
-
+<div>
+<ul>
+<li><strong>NOTE</strong>: this is an abstract class and should not be instantiated directly</li>
+</ul>
+<p>URI: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/class/MaterialisticMixin">dp-chem:class/MaterialisticMixin</a></p>
 <pre class="mermaid"><code> classDiagram
     class MaterialisticMixin
     click MaterialisticMixin href "../../classes/MaterialisticMixin/"
@@ -297,92 +394,134 @@ URI: [dp-chem:class/MaterialisticMixin](https://w3id.org/nfdi-de/dcat-ap-plus/ch
 
 
 
-
 </code></pre>
-
-
-
-
-
-## Inheritance
-* **MaterialisticMixin**
-    * [ChemicalSubstanceMixin](../classes/ChemicalSubstanceMixin.md)
-
-
-## Class Properties
-
-| Property | Value |
-| --- | --- |
-| Mixin | Yes |
-
-
-## Slots
-
-| Name | Cardinality and Range | Description | Inheritance |
-| ---  | --- | --- | --- |
-| [alternative_label](../slots/alternative_label.md) | 0..1 <br/> [String](../types/String.md) | The slot to specify an alternative label, name or title for a MaterialEntity. | direct |
-| [has_physical_state](../slots/has_physical_state.md) | 0..1 <br/> [PhysicalStateEnum](../enums/PhysicalStateEnum.md) | The slot to specify the physical state of a MaterialEntity. | direct |
-| [has_temperature](../slots/has_temperature.md) | * _recommended_ <br/> [Temperature](../classes/Temperature.md) | The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity. | direct |
-| [has_mass](../slots/has_mass.md) | * _recommended_ <br/> [Mass](../classes/Mass.md) | The slot to provide the Mass of a MaterialEntity. | direct |
-| [has_volume](../slots/has_volume.md) | * _recommended_ <br/> [Volume](../classes/Volume.md) | The slot to provide the Volume of a MaterialEntity. | direct |
-| [has_density](../slots/has_density.md) | * _recommended_ <br/> [Density](../classes/Density.md) | The slot to provide the Density of a MaterialEntity. | direct |
-| [has_pressure](../slots/has_pressure.md) | * _recommended_ <br/> [Pressure](../classes/Pressure.md) | The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity. | direct |
-
-
-
-## Mixin Usage
-
-| mixed into | description |
-| --- | --- |
-| [MaterialEntity](../classes/MaterialEntity.md) | A material is an Entity that has some portion of matter as proper part. |
-| [MaterialSample](../classes/MaterialSample.md) | A Sample that was derived from a previous MaterialSample or some other kind of MaterialEntity. |
-| [Reactor](../classes/Reactor.md) | A reactor is a container for controlling a biological or chemical reaction or process. |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Identifier and Mapping Information
-
-
-
-
-
-### Schema Source
-
-
-* from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-
-
-
-
-## Mappings
-
-| Mapping Type | Mapped Value |
-| ---  | ---  |
-| self | dp-chem:MaterialisticMixin |
-| native | dp-chem:MaterialisticMixin |
-
-
-
-
-
-
-## LinkML Source
-
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><strong>MaterialisticMixin</strong><ul>
+<li><a href="../ChemicalSubstanceMixin/">ChemicalSubstanceMixin</a></li>
+</ul>
+</li>
+</ul>
+<h2 id="class-properties">Class Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mixin</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cardinality and Range</th>
+<th>Description</th>
+<th>Inheritance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../slots/alternative_label/">alternative_label</a></td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>The slot to specify an alternative label, name or title for a MaterialEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_physical_state/">has_physical_state</a></td>
+<td>0..1 <br/> <a href="../../enums/PhysicalStateEnum/">PhysicalStateEnum</a></td>
+<td>The slot to specify the physical state of a MaterialEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_temperature/">has_temperature</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Temperature/">Temperature</a></td>
+<td>The slot to provide the Temperature of a MaterialEntity or an Activity, whereas the temperature of the Activity is ontologically rooted in the temperature of the material entities that participate in the Activity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_mass/">has_mass</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Mass/">Mass</a></td>
+<td>The slot to provide the Mass of a MaterialEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_volume/">has_volume</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Volume/">Volume</a></td>
+<td>The slot to provide the Volume of a MaterialEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_density/">has_density</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Density/">Density</a></td>
+<td>The slot to provide the Density of a MaterialEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_pressure/">has_pressure</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Pressure/">Pressure</a></td>
+<td>The slot to provide data about the pressure of a MaterialEntity or an Activity, whereas the Pressure of an Activity is ontologically a quality borne by the material entities participating in the Activity.</td>
+<td>direct</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mixin-usage">Mixin Usage</h2>
+<table>
+<thead>
+<tr>
+<th>mixed into</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../MaterialEntity/">MaterialEntity</a></td>
+<td>A material is an Entity that has some portion of matter as proper part.</td>
+</tr>
+<tr>
+<td><a href="../MaterialSample/">MaterialSample</a></td>
+<td>A Sample that was derived from a previous MaterialSample or some other kind of MaterialEntity.</td>
+</tr>
+<tr>
+<td><a href="../Reactor/">Reactor</a></td>
+<td>A reactor is a container for controlling a biological or chemical reaction or process.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</a></li>
+</ul>
+<h2 id="mappings">Mappings</h2>
+<table>
+<thead>
+<tr>
+<th>Mapping Type</th>
+<th>Mapped Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>self</td>
+<td>dp-chem:MaterialisticMixin</td>
+</tr>
+<tr>
+<td>native</td>
+<td>dp-chem:MaterialisticMixin</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linkml-source">LinkML Source</h2>
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
-
-### Direct
-
+<h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MaterialisticMixin</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A LinkML mixin used to pass down properties common to all material entities.</span>
@@ -401,9 +540,7 @@ URI: [dp-chem:class/MaterialisticMixin](https://w3id.org/nfdi-de/dcat-ap-plus/ch
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">has_pressure</span>
 </code></pre></div>
 </details>
-
-### Induced
-
+<h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MaterialisticMixin</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A LinkML mixin used to pass down properties common to all material entities.</span>
@@ -523,7 +660,8 @@ URI: [dp-chem:class/MaterialisticMixin](https://w3id.org/nfdi-de/dcat-ap-plus/ch
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">inlined_as_list</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
-</details></div>
+</details>
+</div>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
@@ -551,8 +689,5 @@ URI: [dp-chem:class/MaterialisticMixin](https://w3id.org/nfdi-de/dcat-ap-plus/ch
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
 <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
 <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-<script type="module">import mermaid from "https://unpkg.com/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
-window.mermaidConfig = {default: {
-    startOnLoad: false
-}};</script></body>
+</body>
 </html>

@@ -197,6 +197,110 @@
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
 <nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#class-properties">
+<span class="md-ellipsis">
+      
+        Class Properties
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#slots">
+<span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usages">
+<span class="md-ellipsis">
+      
+        Usages
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#identifier-and-mapping-information">
+<span class="md-ellipsis">
+      
+        Identifier and Mapping Information
+      
+    </span>
+</a>
+<nav aria-label="Identifier and Mapping Information" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#schema-source">
+<span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mappings">
+<span class="md-ellipsis">
+      
+        Mappings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#linkml-source">
+<span class="md-ellipsis">
+      
+        LinkML Source
+      
+    </span>
+</a>
+<nav aria-label="LinkML Source" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#direct">
+<span class="md-ellipsis">
+      
+        Direct
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#induced">
+<span class="md-ellipsis">
+      
+        Induced
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
 </nav>
 </div>
 </div>
@@ -205,16 +309,8 @@
 <article class="md-content__inner md-typeset">
 <h1 id="class-chemicalreaction">Class: ChemicalReaction</h1>
 <p><em>A process that leads to the transformation of one set of chemical substances to another and that is the subject matter of a DataGeneratingActivity.</em></p>
-<div data-search-exclude="" markdown="1">
-
-
-
-URI: [SIO:010345](http://semanticscience.org/resource/SIO_010345)
-
-
-
-
-
+<div>
+<p>URI: <a href="http://semanticscience.org/resource/SIO_010345">SIO:010345</a></p>
 <pre class="mermaid"><code> classDiagram
     class ChemicalReaction
     click ChemicalReaction href "../../classes/ChemicalReaction/"
@@ -471,114 +567,267 @@ URI: [SIO:010345](http://semanticscience.org/resource/SIO_010345)
 
 
 
-
 </code></pre>
-
-
-
-
-
-## Inheritance
-* [Activity](../classes/Activity.md) [ [ClassifierMixin](../classes/ClassifierMixin.md)]
-    * [EvaluatedActivity](../classes/EvaluatedActivity.md)
-        * **ChemicalReaction**
-
-
-## Class Properties
-
-| Property | Value |
-| --- | --- |
-| Class URI | [SIO:010345](http://semanticscience.org/resource/SIO_010345) |
-
-
-## Slots
-
-| Name | Cardinality and Range | Description | Inheritance |
-| ---  | --- | --- | --- |
-| [used_starting_material](../slots/used_starting_material.md) | * _recommended_ <br/> [StartingMaterial](../classes/StartingMaterial.md) | The slot to specify the StartingMaterial(s) of a ChemicalReaction. | direct |
-| [used_reactant](../slots/used_reactant.md) | * _recommended_ <br/> [Reagent](../classes/Reagent.md) | The slot to specify the Reagent(s) of a ChemicalReaction. | direct |
-| [generated_product](../slots/generated_product.md) | * _recommended_ <br/> [ChemicalProduct](../classes/ChemicalProduct.md) | The slot to specify the Product(s) of a ChemicalReaction. | direct |
-| [used_catalyst](../slots/used_catalyst.md) | * _recommended_ <br/> [Catalyst](../classes/Catalyst.md) | The slot to specify the Catalyst of a ChemicalReaction. | direct |
-| [used_solvent](../slots/used_solvent.md) | * _recommended_ <br/> [DissolvingSubstance](../classes/DissolvingSubstance.md) | The slot to specify the chemical substance that had a solvent role (CHEBI:35223) in a ChemicalReaction. | direct |
-| [has_duration](../slots/has_duration.md) | 0..1 <br/> [Duration](../types/Duration.md) | A slot to provide the duration of a ChemicalReaction. | direct |
-| [used_reactor](../slots/used_reactor.md) | * _recommended_ <br/> [Reactor](../classes/Reactor.md) | The slot to specify the reactor used in a ChemicalReaction. | direct |
-| [has_temperature](../slots/has_temperature.md) | * _recommended_ <br/> [Temperature](../classes/Temperature.md) | The slot to specify the Temperature at which a ChemicalReaction takes place. | direct |
-| [has_pressure](../slots/has_pressure.md) | * _recommended_ <br/> [Pressure](../classes/Pressure.md) | The slot to specify the Pressure at which a ChemicalReaction takes place. | direct |
-| [has_yield](../slots/has_yield.md) | * _recommended_ <br/> [Yield](../classes/Yield.md) | A slot to provide the percentage of how much of the ChemicalProduct was produced by a ChemicalReaction. | direct |
-| [has_reaction_step](../slots/has_reaction_step.md) | * <br/> [ChemicalReaction](../classes/ChemicalReaction.md) | A slot to specify a step (part) of a ChemicalReaction that is itself a ChemicalReaction. | direct |
-| [related_resource](../slots/related_resource.md) | * <br/> [Resource](../classes/Resource.md) | The slot to specify any Documents related to a ChemicalReaction. | direct |
-| [id](../slots/id.md) | 1 <br/> [Uriorcurie](../types/Uriorcurie.md) | A slot to provide an URI for an entity within this schema. | [Activity](../classes/Activity.md) |
-| [title](../slots/title.md) | * <br/> [String](../types/String.md) | The slot to provide a title for the Activity. | [Activity](../classes/Activity.md) |
-| [description](../slots/description.md) | * <br/> [String](../types/String.md) | The slot to provide a description for the Activity. | [Activity](../classes/Activity.md) |
-| [other_identifier](../slots/other_identifier.md) | * <br/> [Identifier](../classes/Identifier.md) | A slot to provide a secondary identifier of the EvaluatedActivity. | [Activity](../classes/Activity.md) |
-| [has_part](../slots/has_part.md) | * <br/> [Activity](../classes/Activity.md) | The slot to provide an Activity that is part of the Activity. | [Activity](../classes/Activity.md) |
-| [had_input_entity](../slots/had_input_entity.md) | * _recommended_ <br/> [Entity](../classes/Entity.md) | The slot to specify the Entity that was used as an input of an Activity that is to be changed, consumed or transformed. | [Activity](../classes/Activity.md) |
-| [had_output_entity](../slots/had_output_entity.md) | * _recommended_ <br/> [Entity](../classes/Entity.md) | The slot to specify the Entity that was generated as an output of an Activity. | [Activity](../classes/Activity.md) |
-| [had_input_activity](../slots/had_input_activity.md) | * _recommended_ <br/> [Activity](../classes/Activity.md) | The slot to provide a previous Activity that informed the Activity by being causally via a shared participant. | [Activity](../classes/Activity.md) |
-| [carried_out_by](../slots/carried_out_by.md) | * _recommended_ <br/> [AgenticEntity](../classes/AgenticEntity.md) | The slot to specify the AgenticEntity that played a certain part in carrying out the Activity, either via having a specific role, function or disposition that was realized in the Activity. | [Activity](../classes/Activity.md) |
-| [has_qualitative_attribute](../slots/has_qualitative_attribute.md) | * _recommended_ <br/> [QualitativeAttribute](../classes/QualitativeAttribute.md) | The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity | [Activity](../classes/Activity.md) |
-| [has_quantitative_attribute](../slots/has_quantitative_attribute.md) | * _recommended_ <br/> [QuantitativeAttribute](../classes/QuantitativeAttribute.md) | The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity | [Activity](../classes/Activity.md) |
-| [part_of](../slots/part_of.md) | * <br/> [Activity](../classes/Activity.md) | The slot to provide an Activity of which the Activity is a part. | [Activity](../classes/Activity.md) |
-| [type](../slots/type.md) | 0..1 <br/> [DefinedTerm](../classes/DefinedTerm.md) | This slot is described in more detail within the class in which it is used. | [ClassifierMixin](../classes/ClassifierMixin.md) |
-| [rdf_type](../slots/rdf_type.md) | 0..1 _recommended_ <br/> [DefinedTerm](../classes/DefinedTerm.md) | The slot to specify the ontology class that is instantiated by an entity. | [ClassifierMixin](../classes/ClassifierMixin.md) |
-
-
-
-
-
-## Usages
-
-| used by | used in | type | used |
-| ---  | --- | --- | --- |
-| [ReactionMonitoringDataset](../classes/ReactionMonitoringDataset.md) | [is_about_activity](../slots/is_about_activity.md) | range | [ChemicalReaction](../classes/ChemicalReaction.md) |
-| [ReactionMonitoring](../classes/ReactionMonitoring.md) | [evaluated_activity](../slots/evaluated_activity.md) | range | [ChemicalReaction](../classes/ChemicalReaction.md) |
-| [ChemicalReaction](../classes/ChemicalReaction.md) | [has_reaction_step](../slots/has_reaction_step.md) | range | [ChemicalReaction](../classes/ChemicalReaction.md) |
-
-
-
-
-
-
-
-
-
-
-
-
-## Identifier and Mapping Information
-
-
-
-
-
-### Schema Source
-
-
-* from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-
-
-
-
-## Mappings
-
-| Mapping Type | Mapped Value |
-| ---  | ---  |
-| self | SIO:010345 |
-| native | dp-chem:ChemicalReaction |
-| exact | MOP:0000543, REX:0000002, allotrope.process:0003711 |
-| narrow | RXNO:0000329 |
-
-
-
-
-
-
-## LinkML Source
-
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><a href="../Activity/">Activity</a> [ <a href="../ClassifierMixin/">ClassifierMixin</a>]<ul>
+<li><a href="../EvaluatedActivity/">EvaluatedActivity</a><ul>
+<li><strong>ChemicalReaction</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="class-properties">Class Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class URI</td>
+<td><a href="http://semanticscience.org/resource/SIO_010345">SIO:010345</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cardinality and Range</th>
+<th>Description</th>
+<th>Inheritance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../slots/used_starting_material/">used_starting_material</a></td>
+<td>* <em>recommended</em> <br/> <a href="../StartingMaterial/">StartingMaterial</a></td>
+<td>The slot to specify the StartingMaterial(s) of a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/used_reactant/">used_reactant</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Reagent/">Reagent</a></td>
+<td>The slot to specify the Reagent(s) of a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/generated_product/">generated_product</a></td>
+<td>* <em>recommended</em> <br/> <a href="../ChemicalProduct/">ChemicalProduct</a></td>
+<td>The slot to specify the Product(s) of a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/used_catalyst/">used_catalyst</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Catalyst/">Catalyst</a></td>
+<td>The slot to specify the Catalyst of a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/used_solvent/">used_solvent</a></td>
+<td>* <em>recommended</em> <br/> <a href="../DissolvingSubstance/">DissolvingSubstance</a></td>
+<td>The slot to specify the chemical substance that had a solvent role (CHEBI:35223) in a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_duration/">has_duration</a></td>
+<td>0..1 <br/> <a href="../../types/Duration/">Duration</a></td>
+<td>A slot to provide the duration of a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/used_reactor/">used_reactor</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Reactor/">Reactor</a></td>
+<td>The slot to specify the reactor used in a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_temperature/">has_temperature</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Temperature/">Temperature</a></td>
+<td>The slot to specify the Temperature at which a ChemicalReaction takes place.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_pressure/">has_pressure</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Pressure/">Pressure</a></td>
+<td>The slot to specify the Pressure at which a ChemicalReaction takes place.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_yield/">has_yield</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Yield/">Yield</a></td>
+<td>A slot to provide the percentage of how much of the ChemicalProduct was produced by a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_reaction_step/">has_reaction_step</a></td>
+<td>* <br/> <a href="./">ChemicalReaction</a></td>
+<td>A slot to specify a step (part) of a ChemicalReaction that is itself a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/related_resource/">related_resource</a></td>
+<td>* <br/> <a href="../Resource/">Resource</a></td>
+<td>The slot to specify any Documents related to a ChemicalReaction.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/id/">id</a></td>
+<td>1 <br/> <a href="../../types/Uriorcurie/">Uriorcurie</a></td>
+<td>A slot to provide an URI for an entity within this schema.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/title/">title</a></td>
+<td>* <br/> <a href="../../types/String/">String</a></td>
+<td>The slot to provide a title for the Activity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/description/">description</a></td>
+<td>* <br/> <a href="../../types/String/">String</a></td>
+<td>The slot to provide a description for the Activity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/other_identifier/">other_identifier</a></td>
+<td>* <br/> <a href="../Identifier/">Identifier</a></td>
+<td>A slot to provide a secondary identifier of the EvaluatedActivity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_part/">has_part</a></td>
+<td>* <br/> <a href="../Activity/">Activity</a></td>
+<td>The slot to provide an Activity that is part of the Activity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/had_input_entity/">had_input_entity</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Entity/">Entity</a></td>
+<td>The slot to specify the Entity that was used as an input of an Activity that is to be changed, consumed or transformed.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/had_output_entity/">had_output_entity</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Entity/">Entity</a></td>
+<td>The slot to specify the Entity that was generated as an output of an Activity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/had_input_activity/">had_input_activity</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Activity/">Activity</a></td>
+<td>The slot to provide a previous Activity that informed the Activity by being causally via a shared participant.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/carried_out_by/">carried_out_by</a></td>
+<td>* <em>recommended</em> <br/> <a href="../AgenticEntity/">AgenticEntity</a></td>
+<td>The slot to specify the AgenticEntity that played a certain part in carrying out the Activity, either via having a specific role, function or disposition that was realized in the Activity.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_qualitative_attribute/">has_qualitative_attribute</a></td>
+<td>* <em>recommended</em> <br/> <a href="../QualitativeAttribute/">QualitativeAttribute</a></td>
+<td>The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_quantitative_attribute/">has_quantitative_attribute</a></td>
+<td>* <em>recommended</em> <br/> <a href="../QuantitativeAttribute/">QuantitativeAttribute</a></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/part_of/">part_of</a></td>
+<td>* <br/> <a href="../Activity/">Activity</a></td>
+<td>The slot to provide an Activity of which the Activity is a part.</td>
+<td><a href="../Activity/">Activity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/type/">type</a></td>
+<td>0..1 <br/> <a href="../DefinedTerm/">DefinedTerm</a></td>
+<td>This slot is described in more detail within the class in which it is used.</td>
+<td><a href="../ClassifierMixin/">ClassifierMixin</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/rdf_type/">rdf_type</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../DefinedTerm/">DefinedTerm</a></td>
+<td>The slot to specify the ontology class that is instantiated by an entity.</td>
+<td><a href="../ClassifierMixin/">ClassifierMixin</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="usages">Usages</h2>
+<table>
+<thead>
+<tr>
+<th>used by</th>
+<th>used in</th>
+<th>type</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../ReactionMonitoringDataset/">ReactionMonitoringDataset</a></td>
+<td><a href="../../slots/is_about_activity/">is_about_activity</a></td>
+<td>range</td>
+<td><a href="./">ChemicalReaction</a></td>
+</tr>
+<tr>
+<td><a href="../ReactionMonitoring/">ReactionMonitoring</a></td>
+<td><a href="../../slots/evaluated_activity/">evaluated_activity</a></td>
+<td>range</td>
+<td><a href="./">ChemicalReaction</a></td>
+</tr>
+<tr>
+<td><a href="./">ChemicalReaction</a></td>
+<td><a href="../../slots/has_reaction_step/">has_reaction_step</a></td>
+<td>range</td>
+<td><a href="./">ChemicalReaction</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</a></li>
+</ul>
+<h2 id="mappings">Mappings</h2>
+<table>
+<thead>
+<tr>
+<th>Mapping Type</th>
+<th>Mapped Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>self</td>
+<td>SIO:010345</td>
+</tr>
+<tr>
+<td>native</td>
+<td>dp-chem:ChemicalReaction</td>
+</tr>
+<tr>
+<td>exact</td>
+<td>MOP:0000543, REX:0000002, allotrope.process:0003711</td>
+</tr>
+<tr>
+<td>narrow</td>
+<td>RXNO:0000329</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linkml-source">LinkML Source</h2>
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
-
-### Direct
-
+<h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalReaction</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A process that leads to the transformation of one set of chemical substances</span>
@@ -624,9 +873,7 @@ URI: [SIO:010345](http://semanticscience.org/resource/SIO_010345)
 <span class="nt">class_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:010345</span>
 </code></pre></div>
 </details>
-
-### Induced
-
+<h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalReaction</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">A process that leads to the transformation of one set of chemical substances</span>
@@ -1167,7 +1414,8 @@ URI: [SIO:010345](http://semanticscience.org/resource/SIO_010345)
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">class_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SIO:010345</span>
 </code></pre></div>
-</details></div>
+</details>
+</div>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
@@ -1195,8 +1443,5 @@ URI: [SIO:010345](http://semanticscience.org/resource/SIO_010345)
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
 <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
 <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-<script type="module">import mermaid from "https://unpkg.com/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
-window.mermaidConfig = {default: {
-    startOnLoad: false
-}};</script></body>
+</body>
 </html>
