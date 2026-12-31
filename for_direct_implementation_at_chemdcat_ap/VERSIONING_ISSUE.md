@@ -41,7 +41,8 @@ works only after the version is published, and we have to test it before.
 - A daily workflow opens a pull request when there is a new version of DCAT-AP+, with the result of our tests.
 - A weekly workflow checks that everything our published versions import still exists.
 
-DCAT-AP+ has to publish its versions in the same way, with the version in the prefix `dp`. Nothing changes at w3id.org.
+DCAT-AP+ has to publish its versions in the same way, with the version in the prefix `dp`. The imports work with the
+redirects at w3id.org as they are. New rules there would let the address of a single class lead to its page.
 
 What this means for others:
 
