@@ -9,10 +9,7 @@
     "title": "v0.4.6",
     "aliases": [
       "latest"
-    ],
-    "properties": {
-      "hidden": true
-    }
+    ]
   },
   {
     "version": "v0.4.5",
