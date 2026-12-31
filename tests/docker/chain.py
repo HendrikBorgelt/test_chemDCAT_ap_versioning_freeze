@@ -147,7 +147,7 @@ class Chain:
         self.classes_of_first = self.use_by_address(self.first)
         works = isinstance(self.classes_of_first, list)
         check(works, f"1. it works by its address: {self.main_file.url(self.first)}")
-        self.check_pages(self.profile, self.config.files.values(), self.first)
+        self.check_pages(self.profile, [*self.config.files.values()], self.first)
 
     def upstream_publishes_a_compatible_version(self) -> None:
         step(f"2. {self.upstream_name} publishes {self.compatible}, with a new class")
@@ -356,9 +356,11 @@ class Chain:
         check(is_fixed, f"its prefix {file.prefix} has this version", str(prefix))
 
     def check_pages(
-        self, repository: Repository, files: Iterable[SchemaFile], version: str
+        self, repository: Repository, files: list[SchemaFile], version: str
     ) -> None:
         """LinkML describes each class in Markdown, and MkDocs makes a page of it."""
+        # LinkML shows the prefix of the main file for the classes of all files.
+        addresses = [f'href="{file.namespace(version)}' for file in files]
         raw, without_version = [], []
         for file in files:
             path = f"{version}/schema/{file.name}.yaml"
@@ -369,8 +371,8 @@ class Chain:
                 if "<h2" not in page or 'markdown="1"' in page:
                     raw.append(name)
                 # A class with a term from another vocabulary shows the one of this term.
-                address = f'href="{file.namespace(version)}'
-                if "class_uri" not in content and address not in page:
+                has_version = any(address in page for address in addresses)
+                if "class_uri" not in content and not has_version:
                     without_version.append(name)
         website = f"website of {repository.slug.split('/')[1]} {version}"
         check(not raw, f"{website}: no class page shows raw Markdown", ", ".join(raw))
