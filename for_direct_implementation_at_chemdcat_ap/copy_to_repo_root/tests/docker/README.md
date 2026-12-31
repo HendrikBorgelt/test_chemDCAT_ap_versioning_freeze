@@ -41,6 +41,9 @@ use `docker compose -f tests/docker/compose.yaml down --volumes`.
 7. The weekly check notices when an imported version disappears, and when it is back.
 8. A maintenance release of an older version does not become `latest`.
 
+After a release, it also looks at a page of the website and into the Python package. Both must have the addresses of this
+version.
+
 ## What is real, and what is simulated
 
 | | |

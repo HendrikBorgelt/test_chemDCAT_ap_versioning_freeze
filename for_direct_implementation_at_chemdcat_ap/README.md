@@ -93,6 +93,22 @@ other one:
 docker compose -f tests/docker/compose.yaml run --build --rm chain --files for_direct_implementation_at_chemdcat_ap/copy_to_repo_root --upstream-files for_direct_implementation_at_dcat_ap_plus/copy_to_repo_root
 ```
 
+The two test repositories have also done it on GitHub, on 31 December 2026:
+
+1. DCAT-AP+ published
+   [v0.5.1](https://hendrikborgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.1/schema/dcat_ap_plus.yaml).
+2. The daily check opened a
+   [pull request](https://github.com/HendrikBorgelt/test_chemDCAT_ap_versioning_freeze/pull/16) that pins it.
+3. ChemDCAT-AP published
+   [v0.4.6](https://hendrikborgelt.github.io/test_chemDCAT_ap_versioning_freeze/v0.4.6/schema/chem_dcat_ap.yaml). The
+   [three jobs](https://github.com/HendrikBorgelt/test_chemDCAT_ap_versioning_freeze/actions/runs/52957975111) took three
+   minutes. The [table of all versions](https://hendrikborgelt.github.io/test_chemDCAT_ap_versioning_freeze/compatibility.html)
+   shows what each one imports.
+
+The class pages of these two versions show raw Markdown, because the test repositories still had an old `mkdocs.yml`. The
+real repositories do not have this problem. Not tried on GitHub: a release that fails, and w3id.org, because the test
+repositories use the addresses of their own websites.
+
 ## The workflows
 
 | Workflow | Runs | What it does |

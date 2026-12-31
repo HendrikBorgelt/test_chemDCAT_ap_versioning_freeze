@@ -38,11 +38,15 @@ import zipfile
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import yaml
 from actions import Run
 from github import BLOCKED, LOGS, Failure, Repository, commit
 from preparation import HERE, SETUP, UPSTREAM_HERE, prepare
+
+if TYPE_CHECKING:
+    from freeze_imports import SchemaFile
 
 START = time.monotonic()
 NEW_CLASS = "AddedByTheSimulation"  # only in the new versions of the upstream profile
@@ -143,12 +147,14 @@ class Chain:
         self.classes_of_first = self.use_by_address(self.first)
         works = isinstance(self.classes_of_first, list)
         check(works, f"1. it works by its address: {self.main_file.url(self.first)}")
+        self.check_pages(self.profile, self.config.files.values(), self.first)
 
     def upstream_publishes_a_compatible_version(self) -> None:
         step(f"2. {self.upstream_name} publishes {self.compatible}, with a new class")
         definition = f"classes:\n  {NEW_CLASS}:\n    description: A new class\n"
         self.change_upstream(r"^classes:\n", definition)
         self.upstream_release(self.compatible, NEW_CLASS)
+        self.check_pages(self.upstream, [self.upstream_file], self.compatible)
         self.check_package(self.upstream, self.compatible, [self.upstream_file.name])
 
     def daily_check_opens_a_pull_request(self) -> None:
@@ -348,6 +354,28 @@ class Chain:
         prefix = yaml.safe_load(delivered)["prefixes"].get(file.prefix)
         is_fixed = prefix == file.namespace(version)
         check(is_fixed, f"its prefix {file.prefix} has this version", str(prefix))
+
+    def check_pages(
+        self, repository: Repository, files: Iterable[SchemaFile], version: str
+    ) -> None:
+        """LinkML describes each class in Markdown, and MkDocs makes a page of it."""
+        raw, without_version = [], []
+        for file in files:
+            path = f"{version}/schema/{file.name}.yaml"
+            schema = yaml.safe_load(repository.git("show", f"gh-pages:{path}"))
+            for name, content in schema["classes"].items():
+                path = f"{version}/elements/classes/{name}/index.html"
+                page = repository.git("show", f"gh-pages:{path}")
+                if "<h2" not in page or 'markdown="1"' in page:
+                    raw.append(name)
+                # A class with a term from another vocabulary shows the one of this term.
+                address = f'href="{file.namespace(version)}'
+                if "class_uri" not in content and address not in page:
+                    without_version.append(name)
+        website = f"website of {repository.slug.split('/')[1]} {version}"
+        check(not raw, f"{website}: no class page shows raw Markdown", ", ".join(raw))
+        others = ", ".join(without_version)
+        check(not others, f"{website}: all own addresses have this version", others)
 
     def check_package(
         self, repository: Repository, version: str, names: Iterable[str]
