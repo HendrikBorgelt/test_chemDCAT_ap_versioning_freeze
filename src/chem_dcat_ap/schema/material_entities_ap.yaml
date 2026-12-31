@@ -10,7 +10,7 @@ prefixes:
   # Transitional: default prefix of dcat-ap-plus up to 0.1.0rc5. While that is what the import below resolves to,
   # gen-shacl writes unexpanded IRIs such as <dcatap_plus:Dataset> without it. Remove once a release using dp is out.
   dcatap_plus: https://w3id.org/nfdi-de/dcat-ap-plus/
-  dp: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.0/
+  dp: https://HendrikBorgelt.github.io/test_dcat_ap_plus_versioning_freeze/v0.5.1/
   linkml: https://w3id.org/linkml/
   biolink: https://w3id.org/biolink/vocab/
   schema: http://schema.org/
