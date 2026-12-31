@@ -9,7 +9,7 @@ see_also:
 - https://github.com/HendrikBorgelt/DCAT-ap_as_LinkML_template/blob/main/src/dcatlinkml/schema/dcatlinkml.yaml
 - https://gitlab.com/opensourcelab/scientificdata/scidats/-/blob/feature/linkml-schemata/schemata/metadata_model_scidats_dcat_ap.yaml?ref_type=heads
 id: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-version: 0.4.6.post3.dev0+d9da54d
+version: 0.4.6.post4.dev0+dd94e3b
 imports:
 - linkml:types
 - dp:schema/dcat_ap_plus
@@ -9950,6 +9950,6 @@ classes:
     class_uri: qudt:Quantity
 metamodel_version: 1.12.0
 source_file: chem_dcat_ap.yaml
-source_file_date: '2026-12-31T12:15:33'
+source_file_date: '2026-12-31T15:11:07'
 source_file_size: 8349
 
