@@ -7,7 +7,9 @@
   {
     "version": "v0.4.6",
     "title": "v0.4.6",
-    "aliases": [],
+    "aliases": [
+      "latest"
+    ],
     "properties": {
       "hidden": true
     }
@@ -15,9 +17,7 @@
   {
     "version": "v0.4.5",
     "title": "v0.4.5",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "v0.4.4",
