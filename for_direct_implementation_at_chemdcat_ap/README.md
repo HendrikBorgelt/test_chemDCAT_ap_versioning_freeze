@@ -78,7 +78,9 @@ Do this in both repositories before DCAT-AP+ publishes its next version:
    [![schema imports](https://img.shields.io/endpoint?url=https://nfdi-de.github.io/chem-dcat-ap/badge.json)](https://nfdi-de.github.io/chem-dcat-ap/compatibility.html)
    ```
 
-The redirects at w3id.org stay as they are.
+The imports work with the redirects at w3id.org as they are. The address of a single class, such as
+`https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/entity/v0.1.0rc5/PolymerMixin`, needs new rules there. Without them it leads
+to a page that does not exist, or to a start page.
 
 These files are copies of the ones that this test repository uses itself. Only two are different: `versioning.toml` has
 other addresses, and `pypi-publish.yaml` does not exist here. If you change something here, copy the files again with
