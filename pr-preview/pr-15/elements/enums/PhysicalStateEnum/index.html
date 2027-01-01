@@ -393,6 +393,75 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#permissible-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permissible Values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identifier-and-mapping-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identifier and Mapping Information
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifier and Mapping Information">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linkml-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LinkML Source
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -412,54 +481,61 @@
 
 
 <h1 id="enum-physicalstateenum">Enum: PhysicalStateEnum</h1>
-<div data-search-exclude markdown="1">
-
-URI: [dp-chem:enum/PhysicalStateEnum](https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/enum/PhysicalStateEnum)
-
-## Permissible Values
-| Value | Meaning | Description |
-| --- | --- | --- |
-| SOLID | PATO:0001736 | A state of matter in which molecules are closely packed and cannot move past each other. |
-| LIQUID | PATO:0001735 | A state of matter with a definite volume but no fixed shape. Liquids adapt to the shape of their container and are nearly incompressible, maintaining their volume even under pressure. |
-| GASEOUS | PATO:0001737 | A state of matter with neither fixed volume nor fixed shape. |
-| PLASMA | PATO:0015012 | A state of matter in which a gas becomes ionized and conducts electricity, often found in high-energy environments such as stars or lightning. |
-
-
-
-
-## Slots
-
-| Name | Description |
-| ---  | --- |
-| [has_physical_state](../slots/has_physical_state.md) | The slot to specify the physical state of a MaterialEntity. |
-
-
-
-
-
-
-
-
-
-
-## Identifier and Mapping Information
-
-
-
-
-
-### Schema Source
-
-
-* from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-
-
-
-
-
-
-## LinkML Source
-
+<div>
+<p>URI: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/enum/PhysicalStateEnum">dp-chem:enum/PhysicalStateEnum</a></p>
+<h2 id="permissible-values">Permissible Values</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOLID</td>
+<td>PATO:0001736</td>
+<td>A state of matter in which molecules are closely packed and cannot move past each other.</td>
+</tr>
+<tr>
+<td>LIQUID</td>
+<td>PATO:0001735</td>
+<td>A state of matter with a definite volume but no fixed shape. Liquids adapt to the shape of their container and are nearly incompressible, maintaining their volume even under pressure.</td>
+</tr>
+<tr>
+<td>GASEOUS</td>
+<td>PATO:0001737</td>
+<td>A state of matter with neither fixed volume nor fixed shape.</td>
+</tr>
+<tr>
+<td>PLASMA</td>
+<td>PATO:0015012</td>
+<td>A state of matter in which a gas becomes ionized and conducts electricity, often found in high-energy environments such as stars or lightning.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../slots/has_physical_state/">has_physical_state</a></td>
+<td>The slot to specify the physical state of a MaterialEntity.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</a></li>
+</ul>
+<h2 id="linkml-source">LinkML Source</h2>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PhysicalStateEnum</span>
 <span class="nt">implements</span><span class="p">:</span>
@@ -489,7 +565,6 @@ URI: [dp-chem:enum/PhysicalStateEnum](https://w3id.org/nfdi-de/dcat-ap-plus/chem
 <span class="w">    </span><span class="nt">meaning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PATO:0015012</span>
 </code></pre></div>
 </details>
-
 </div>
 
 

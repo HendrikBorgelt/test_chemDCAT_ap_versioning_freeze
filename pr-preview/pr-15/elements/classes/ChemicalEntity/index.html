@@ -197,6 +197,119 @@
 <div class="md-sidebar__scrollwrap">
 <div class="md-sidebar__inner">
 <nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#inheritance">
+<span class="md-ellipsis">
+      
+        Inheritance
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#class-properties">
+<span class="md-ellipsis">
+      
+        Class Properties
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#slots">
+<span class="md-ellipsis">
+      
+        Slots
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usages">
+<span class="md-ellipsis">
+      
+        Usages
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#aliases">
+<span class="md-ellipsis">
+      
+        Aliases
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#identifier-and-mapping-information">
+<span class="md-ellipsis">
+      
+        Identifier and Mapping Information
+      
+    </span>
+</a>
+<nav aria-label="Identifier and Mapping Information" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#schema-source">
+<span class="md-ellipsis">
+      
+        Schema Source
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mappings">
+<span class="md-ellipsis">
+      
+        Mappings
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#linkml-source">
+<span class="md-ellipsis">
+      
+        LinkML Source
+      
+    </span>
+</a>
+<nav aria-label="LinkML Source" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#direct">
+<span class="md-ellipsis">
+      
+        Direct
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#induced">
+<span class="md-ellipsis">
+      
+        Induced
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
 </nav>
 </div>
 </div>
@@ -205,16 +318,8 @@
 <article class="md-content__inner md-typeset">
 <h1 id="class-chemicalentity">Class: ChemicalEntity</h1>
 <p><em>Any constitutionally or isotopically distinct atom, molecule, ion, ion pair, radical, radical ion, complex, conformer etc., identifiable as a separately distinguishable entity.</em></p>
-<div data-search-exclude="" markdown="1">
-
-
-
-URI: [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367)
-
-
-
-
-
+<div>
+<p>URI: <a href="http://purl.obolibrary.org/obo/CHEBI_23367">CHEBI:23367</a></p>
 <pre class="mermaid"><code> classDiagram
     class ChemicalEntity
     click ChemicalEntity href "../../classes/ChemicalEntity/"
@@ -370,113 +475,242 @@ URI: [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367)
 
 
 
-
 </code></pre>
-
-
-
-
-
-## Inheritance
-* [Entity](../classes/Entity.md) [ [ClassifierMixin](../classes/ClassifierMixin.md)]
-    * **ChemicalEntity**
-
-
-## Class Properties
-
-| Property | Value |
-| --- | --- |
-| Class URI | [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367) |
-
-
-## Slots
-
-| Name | Cardinality and Range | Description | Inheritance |
-| ---  | --- | --- | --- |
-| [inchi](../slots/inchi.md) | * _recommended_ <br/> [InChi](../classes/InChi.md) | The slot to provide the InChi descriptor of a ChemicalEntity. | direct |
-| [inchikey](../slots/inchikey.md) | * _recommended_ <br/> [InChIKey](../classes/InChIKey.md) | The slot to provide the InChiKey of a ChemicalEntity. | direct |
-| [smiles](../slots/smiles.md) | * _recommended_ <br/> [SMILES](../classes/SMILES.md) | The slot to provide the canonical SMILES descriptor of a ChemicalEntity. | direct |
-| [molecular_formula](../slots/molecular_formula.md) | * _recommended_ <br/> [MolecularFormula](../classes/MolecularFormula.md) | The slot to provide the IUPAC formula of a ChemicalEntity. | direct |
-| [iupac_name](../slots/iupac_name.md) | * _recommended_ <br/> [IUPACName](../classes/IUPACName.md) | The slot to provide the IUPAC name of a ChemicalEntity. | direct |
-| [has_molar_mass](../slots/has_molar_mass.md) | * _recommended_ <br/> [MolarMass](../classes/MolarMass.md) | The slot to provide the MolarMass of a ChemicalEntity. | direct |
-| [title](../slots/title.md) | 0..1 <br/> [String](../types/String.md) | The slot to provide a title for the Entity. | [Entity](../classes/Entity.md) |
-| [description](../slots/description.md) | 0..1 <br/> [String](../types/String.md) | The slot to provide a description for the Entity. | [Entity](../classes/Entity.md) |
-| [id](../slots/id.md) | 1 <br/> [Uriorcurie](../types/Uriorcurie.md) | A slot to provide an URI for an entity within this schema. | [Entity](../classes/Entity.md) |
-| [other_identifier](../slots/other_identifier.md) | * <br/> [Identifier](../classes/Identifier.md) | A slot to provide a secondary identifier of the Entity. | [Entity](../classes/Entity.md) |
-| [has_qualitative_attribute](../slots/has_qualitative_attribute.md) | * _recommended_ <br/> [QualitativeAttribute](../classes/QualitativeAttribute.md) | The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity | [Entity](../classes/Entity.md) |
-| [has_quantitative_attribute](../slots/has_quantitative_attribute.md) | * _recommended_ <br/> [QuantitativeAttribute](../classes/QuantitativeAttribute.md) | The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity | [Entity](../classes/Entity.md) |
-| [has_part](../slots/has_part.md) | * <br/> [ChemicalEntity](../classes/ChemicalEntity.md) | The slot to provide the parts of a ChemicalEntity that are themself chemical entities. | [Entity](../classes/Entity.md) |
-| [part_of](../slots/part_of.md) | * <br/> [Entity](../classes/Entity.md) | The slot to specify an Entity of which the Entity is a part. | [Entity](../classes/Entity.md) |
-| [type](../slots/type.md) | 0..1 <br/> [DefinedTerm](../classes/DefinedTerm.md) | This slot is described in more detail within the class in which it is used. | [ClassifierMixin](../classes/ClassifierMixin.md) |
-| [rdf_type](../slots/rdf_type.md) | 0..1 _recommended_ <br/> [DefinedTerm](../classes/DefinedTerm.md) | The slot to specify the ontology class that is instantiated by an entity. | [ClassifierMixin](../classes/ClassifierMixin.md) |
-
-
-
-
-
-## Usages
-
-| used by | used in | type | used |
-| ---  | --- | --- | --- |
-| [SubstanceSample](../classes/SubstanceSample.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [PolymerSample](../classes/PolymerSample.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [ChemicalEntity](../classes/ChemicalEntity.md) | [has_part](../slots/has_part.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [ChemicalSubstanceMixin](../classes/ChemicalSubstanceMixin.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [PolymerMixin](../classes/PolymerMixin.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [StartingMaterial](../classes/StartingMaterial.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [DissolvingSubstance](../classes/DissolvingSubstance.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [Reagent](../classes/Reagent.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [ChemicalProduct](../classes/ChemicalProduct.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-| [Catalyst](../classes/Catalyst.md) | [composed_of](../slots/composed_of.md) | range | [ChemicalEntity](../classes/ChemicalEntity.md) |
-
-
-
-
-
-
-
-
-
-## Aliases
-
-
-* molecular entity
-
-
-
-
-## Identifier and Mapping Information
-
-
-
-
-
-### Schema Source
-
-
-* from schema: https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/
-
-
-
-
-## Mappings
-
-| Mapping Type | Mapped Value |
-| ---  | ---  |
-| self | CHEBI:23367 |
-| native | dp-chem:ChemicalEntity |
-
-
-
-
-
-
-## LinkML Source
-
+<h2 id="inheritance">Inheritance</h2>
+<ul>
+<li><a href="../Entity/">Entity</a> [ <a href="../ClassifierMixin/">ClassifierMixin</a>]<ul>
+<li><strong>ChemicalEntity</strong></li>
+</ul>
+</li>
+</ul>
+<h2 id="class-properties">Class Properties</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class URI</td>
+<td><a href="http://purl.obolibrary.org/obo/CHEBI_23367">CHEBI:23367</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Cardinality and Range</th>
+<th>Description</th>
+<th>Inheritance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../slots/inchi/">inchi</a></td>
+<td>* <em>recommended</em> <br/> <a href="../InChi/">InChi</a></td>
+<td>The slot to provide the InChi descriptor of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/inchikey/">inchikey</a></td>
+<td>* <em>recommended</em> <br/> <a href="../InChIKey/">InChIKey</a></td>
+<td>The slot to provide the InChiKey of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/smiles/">smiles</a></td>
+<td>* <em>recommended</em> <br/> <a href="../SMILES/">SMILES</a></td>
+<td>The slot to provide the canonical SMILES descriptor of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/molecular_formula/">molecular_formula</a></td>
+<td>* <em>recommended</em> <br/> <a href="../MolecularFormula/">MolecularFormula</a></td>
+<td>The slot to provide the IUPAC formula of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/iupac_name/">iupac_name</a></td>
+<td>* <em>recommended</em> <br/> <a href="../IUPACName/">IUPACName</a></td>
+<td>The slot to provide the IUPAC name of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/has_molar_mass/">has_molar_mass</a></td>
+<td>* <em>recommended</em> <br/> <a href="../MolarMass/">MolarMass</a></td>
+<td>The slot to provide the MolarMass of a ChemicalEntity.</td>
+<td>direct</td>
+</tr>
+<tr>
+<td><a href="../../slots/title/">title</a></td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>The slot to provide a title for the Entity.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/description/">description</a></td>
+<td>0..1 <br/> <a href="../../types/String/">String</a></td>
+<td>The slot to provide a description for the Entity.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/id/">id</a></td>
+<td>1 <br/> <a href="../../types/Uriorcurie/">Uriorcurie</a></td>
+<td>A slot to provide an URI for an entity within this schema.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/other_identifier/">other_identifier</a></td>
+<td>* <br/> <a href="../Identifier/">Identifier</a></td>
+<td>A slot to provide a secondary identifier of the Entity.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_qualitative_attribute/">has_qualitative_attribute</a></td>
+<td>* <em>recommended</em> <br/> <a href="../QualitativeAttribute/">QualitativeAttribute</a></td>
+<td>The slot to relate a qualitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_quantitative_attribute/">has_quantitative_attribute</a></td>
+<td>* <em>recommended</em> <br/> <a href="../QuantitativeAttribute/">QuantitativeAttribute</a></td>
+<td>The slot to relate a quantitative attribute to an EvaluatedEntity, EvaluatedActivity or AgenticEntity</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/has_part/">has_part</a></td>
+<td>* <br/> <a href="./">ChemicalEntity</a></td>
+<td>The slot to provide the parts of a ChemicalEntity that are themself chemical entities.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/part_of/">part_of</a></td>
+<td>* <br/> <a href="../Entity/">Entity</a></td>
+<td>The slot to specify an Entity of which the Entity is a part.</td>
+<td><a href="../Entity/">Entity</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/type/">type</a></td>
+<td>0..1 <br/> <a href="../DefinedTerm/">DefinedTerm</a></td>
+<td>This slot is described in more detail within the class in which it is used.</td>
+<td><a href="../ClassifierMixin/">ClassifierMixin</a></td>
+</tr>
+<tr>
+<td><a href="../../slots/rdf_type/">rdf_type</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../DefinedTerm/">DefinedTerm</a></td>
+<td>The slot to specify the ontology class that is instantiated by an entity.</td>
+<td><a href="../ClassifierMixin/">ClassifierMixin</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="usages">Usages</h2>
+<table>
+<thead>
+<tr>
+<th>used by</th>
+<th>used in</th>
+<th>type</th>
+<th>used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../SubstanceSample/">SubstanceSample</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../PolymerSample/">PolymerSample</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="./">ChemicalEntity</a></td>
+<td><a href="../../slots/has_part/">has_part</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../ChemicalSubstanceMixin/">ChemicalSubstanceMixin</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../PolymerMixin/">PolymerMixin</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../StartingMaterial/">StartingMaterial</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../DissolvingSubstance/">DissolvingSubstance</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../Reagent/">Reagent</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../ChemicalProduct/">ChemicalProduct</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+<tr>
+<td><a href="../Catalyst/">Catalyst</a></td>
+<td><a href="../../slots/composed_of/">composed_of</a></td>
+<td>range</td>
+<td><a href="./">ChemicalEntity</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="aliases">Aliases</h2>
+<ul>
+<li>molecular entity</li>
+</ul>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: <a href="https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/">https://w3id.org/nfdi-de/dcat-ap-plus/chemistry/</a></li>
+</ul>
+<h2 id="mappings">Mappings</h2>
+<table>
+<thead>
+<tr>
+<th>Mapping Type</th>
+<th>Mapped Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>self</td>
+<td>CHEBI:23367</td>
+</tr>
+<tr>
+<td>native</td>
+<td>dp-chem:ChemicalEntity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="linkml-source">LinkML Source</h2>
 <!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
-
-### Direct
-
+<h3 id="direct">Direct</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEntity</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any constitutionally or isotopically distinct atom, molecule, ion, ion</span>
@@ -505,9 +739,7 @@ URI: [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367)
 <span class="nt">class_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHEBI:23367</span>
 </code></pre></div>
 </details>
-
-### Induced
-
+<h3 id="induced">Induced</h3>
 <details>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ChemicalEntity</span>
 <span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Any constitutionally or isotopically distinct atom, molecule, ion, ion</span>
@@ -853,7 +1085,8 @@ URI: [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367)
 <span class="w">    </span><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">class_uri</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CHEBI:23367</span>
 </code></pre></div>
-</details></div>
+</details>
+</div>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
@@ -881,8 +1114,5 @@ URI: [CHEBI:23367](http://purl.obolibrary.org/obo/CHEBI_23367)
 <div class="md-progress" data-md-component="progress" role="progressbar"></div>
 <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.tabs.link", "search.highlight", "navigation.expand", "navigation.instant", "navigation.instant.progress", "navigation.tracking"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": ["stable"], "provider": "mike"}}</script>
 <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
-<script type="module">import mermaid from "https://unpkg.com/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
-window.mermaidConfig = {default: {
-    startOnLoad: false
-}};</script></body>
+</body>
 </html>
